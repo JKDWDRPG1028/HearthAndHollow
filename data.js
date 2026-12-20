@@ -1,0 +1,80 @@
+'use strict';
+const WORLD=1024, CENTER=512, VERSION=1, SAVE_KEY='hearth_hollow_save_v1';
+const RES={
+wood:['🪵','Wood'],stone:['◆','Stone'],food:['🌾','Food'],coin:['🟡','Silver'],herbs:['🌿','Herbs'],ore:['⛏','Ore'],planks:['▤','Planks'],brick:['▧','Masonry'],iron:['⚙','Iron'],cloth:['▰','Cloth'],crystal:['✧','Aether'],relic:['◈','Relics'],knowledge:['📖','Lore']
+};
+const CATS=['All','Housing','Gathering','Crafting','Military','Culture','Stoneworks','Landmarks'];
+const B={};
+const def=(id,name,cat,req,size,cost,desc,opts={})=>B[id]={id,name,cat,req,size,cost,desc,max:20,...opts};
+def('hall','Founders’ Hall','Housing',1,2,{wood:120,stone:55},'The heart of the realm. Upgrades unlock territory, advanced construction and a greater population.',{max:100,cap:5,style:'hall'});
+def('cottage','Cottage','Housing',1,1,{wood:35,stone:10},'A warm home for new settlers.',{cap:4,style:'house'});
+def('fire','Common Hearth','Culture',1,1,{wood:20,stone:12},'A gathering place and morale bonus.',{morale:2,style:'fire'});
+def('road','Stone Path','Stoneworks',1,1,{stone:3},'A decorative path connecting your settlement.',{max:1,style:'road'});
+def('lumber','Woodcutter’s Camp','Gathering',1,1,{wood:35,stone:8},'Woodsmen gather timber.',{role:'Woodsman',out:{wood:16},style:'lumber'});
+def('farm','Farmstead','Gathering',1,2,{wood:45,stone:12},'Farmers grow food for the village.',{role:'Farmer',out:{food:23},style:'farm'});
+def('quarry','Quarry','Gathering',2,2,{wood:60,stone:15},'Masons extract stone.',{role:'Mason',out:{stone:17},style:'quarry'});
+def('hunt','Hunter’s Lodge','Gathering',2,1,{wood:65,stone:15},'Hunters bring meat and hides.',{role:'Hunter',out:{food:14,cloth:4},style:'house'});
+def('herb','Herbal Garden','Gathering',3,1,{wood:50,stone:25},'Herbalists cultivate healing plants.',{role:'Herbalist',out:{herbs:12},style:'garden'});
+def('fish','Fishery','Gathering',3,1,{wood:80,stone:20},'Fishers catch food at their stocked pond.',{role:'Fisher',out:{food:21},style:'pond'});
+def('sawmill','Sawmill','Crafting',4,2,{wood:95,stone:40},'Carpenters turn timber into planks.',{role:'Carpenter',input:{wood:12},out:{planks:8},style:'mill'});
+def('mine','Iron Mine','Gathering',5,2,{wood:100,stone:75},'Miners uncover iron ore.',{role:'Miner',out:{ore:13},style:'mine'});
+def('market','Market','Culture',5,2,{wood:100,stone:50,planks:15},'Merchants earn silver from trade.',{role:'Merchant',out:{coin:16},style:'market'});
+def('barracks','Barracks','Military',5,2,{wood:100,stone:75,planks:12},'Trains Warriors, Guards and Scouts.',{train:['Warrior','Guard','Scout'],style:'barracks'});
+def('kiln','Mason’s Workshop','Crafting',6,2,{wood:110,stone:85},'Stone is cut into masonry blocks.',{role:'Stonemason',input:{stone:13},out:{brick:8},style:'kiln'});
+def('smith','Blacksmith','Crafting',7,2,{wood:90,stone:100,planks:20},'Smiths refine iron for arms and advanced construction.',{role:'Smith',input:{ore:9,wood:5},out:{iron:6},style:'smith'});
+def('weaver','Weaver’s Hall','Crafting',8,1,{wood:130,stone:65,planks:25},'Weavers produce cloth from farm supplies.',{role:'Weaver',input:{food:6},out:{cloth:12},style:'house'});
+def('inn','Travelers’ Inn','Culture',8,2,{wood:160,stone:85,planks:25},'Attracts travelers and strengthens morale.',{cap:5,morale:5,style:'inn'});
+def('watch','Watchtower','Military',9,1,{wood:120,stone:110,brick:10},'A defensive landmark and training ground for Archers.',{train:['Archer'],style:'tower'});
+def('temple','Wayside Temple','Military',10,2,{stone:180,planks:30,brick:30,coin:60},'Trains Clerics; produces lore through healing and worship.',{train:['Cleric'],role:'Cleric',out:{knowledge:5},style:'temple'});
+def('library','Scribe’s Library','Culture',11,2,{wood:170,stone:160,brick:35,cloth:25},'Scholars study ancient knowledge.',{role:'Scholar',out:{knowledge:14},style:'temple'});
+def('apothecary','Apothecary','Crafting',12,1,{wood:100,stone:100,herbs:45,planks:40},'Alchemists distill rare magical ingredients.',{role:'Alchemist',input:{herbs:10},out:{crystal:5},style:'house'});
+def('manor','Stone Manor','Housing',13,2,{stone:220,brick:60,planks:55,coin:90},'A substantial stone residence.',{cap:14,style:'manor'});
+def('wall','Curtain Wall','Stoneworks',14,1,{stone:65,brick:18},'A formidable stone fortification.',{style:'wall',max:10});
+def('mage','Arcane Tower','Military',15,2,{stone:300,brick:80,crystal:25,knowledge:40},'Trains Mages and produces aether.',{train:['Mage'],role:'Mage',out:{crystal:8},style:'arcane'});
+def('gate','Fortified Gate','Stoneworks',16,2,{stone:250,brick:100,iron:25},'A monumental fortified entrance.',{style:'gate'});
+def('fort','Stone Citadel','Military',20,3,{stone:600,brick:180,iron:45,coin:150},'Trains Knights and grants a powerful defensive presence.',{train:['Knight'],cap:8,style:'castle'});
+def('outpost','Frontier Outpost','Housing',22,2,{wood:220,stone:220,brick:60,iron:20},'A new center of expansion. Claim a distant district within the world.',{cap:8,style:'outpost'});
+def('cathedral','Grand Cathedral','Landmarks',26,3,{stone:1100,brick:350,coin:300,knowledge:150,iron:70},'A soaring cathedral and training ground for Paladins.',{cap:10,morale:12,train:['Paladin'],style:'cathedral'});
+def('castle','Royal Castle','Landmarks',30,4,{stone:2000,brick:700,iron:120,coin:550,planks:120},'An imposing castle with great towers, a keep and a royal court.',{cap:28,morale:10,style:'castle'});
+def('university','Royal Academy','Culture',36,3,{stone:1700,brick:500,knowledge:250,coin:450,crystal:80},'Sages unlock exceptionally powerful research.',{role:'Sage',out:{knowledge:32},style:'cathedral'});
+def('palace','High King’s Palace','Landmarks',48,4,{stone:3400,brick:1200,iron:350,coin:1800,crystal:140},'A magnificent marble palace for a flourishing kingdom.',{cap:44,morale:20,style:'palace'});
+def('sanctum','Astral Sanctum','Landmarks',60,4,{stone:5500,brick:2300,iron:550,crystal:500,relic:35,knowledge:1000},'An astonishing monument to arcane mastery. Trains Archmages.',{train:['Archmage'],morale:25,role:'Archmage',out:{crystal:30},style:'sanctum'});
+def('bastion','Imperial Bastion','Landmarks',75,4,{stone:8500,brick:3200,iron:800,coin:4500,relic:65},'An immense, richly fortified imperial stronghold.',{train:['Champion'],cap:70,morale:30,style:'castle'});
+const ROLE={
+Laborer:{icon:'♟',desc:'General labor and gathering',base:{wood:2,stone:1,food:2}},
+Woodsman:{icon:'🪓',desc:'Timber gathering'},Farmer:{icon:'🌾',desc:'Food production'},Mason:{icon:'⛏',desc:'Stone gathering'},Hunter:{icon:'🏹',desc:'Hunting and ranged combat',combat:12},Herbalist:{icon:'🌿',desc:'Herb gathering'},Fisher:{icon:'🐟',desc:'Fishing'},Carpenter:{icon:'🪚',desc:'Plank production'},Miner:{icon:'⛏',desc:'Ore extraction'},Merchant:{icon:'🟡',desc:'Silver trade'},Stonemason:{icon:'▧',desc:'Masonry'},Smith:{icon:'⚒',desc:'Iron production'},Weaver:{icon:'🧵',desc:'Textile production'},Scholar:{icon:'📖',desc:'Knowledge research'},Alchemist:{icon:'⚗',desc:'Aether refinement'},Sage:{icon:'✦',desc:'Advanced lore'},Warrior:{icon:'⚔',desc:'Frontline fighter',combat:23},Guard:{icon:'🛡',desc:'Defensive fighter',combat:20},Scout:{icon:'◬',desc:'Treasure and exploration',combat:15,loot:.15},Archer:{icon:'🏹',desc:'Long-range fighter',combat:25},Cleric:{icon:'✚',desc:'Healing and support',combat:19,heal:true},Mage:{icon:'✧',desc:'Arcane attacker',combat:34},Knight:{icon:'♞',desc:'Elite melee fighter',combat:43},Paladin:{icon:'☼',desc:'Holy champion and healer',combat:48,heal:true},Archmage:{icon:'✴',desc:'Master of arcane combat',combat:72},Champion:{icon:'♜',desc:'Elite imperial soldier',combat:85}
+};
+const NAMES=['Aldric','Brynja','Rowan','Isolde','Edda','Leif','Maeve','Cedric','Astrid','Orin','Freya','Runa','Eirik','Mira','Torin','Sigrid','Agnes','Oswin','Elara','Dain','Hilda','Wulfric','Lyra','Ansel','Tove','Alva','Bjorn','Ivar','Nessa','Una','Rolf','Merek','Soren','Saga','Elin','Njal','Aster','Ylva','Kara','Finn'];
+const SURNAMES=['Oakhand','Stonebrook','Ashwood','Hearthborn','Fernvale','Ironroot','Briar','Moonfall','Wildmere','Riverstone','Thornfield','Ember','Frostleaf','Goldbranch','Ravenwood','Dawnridge','Wolfden','Mossgrove','Silverwing','Deepwell'];
+const TRAITS=[['Industrious','+12% gathering',.12,0,0],['Fearless','+12% combat',0,.12,0],['Curious','+15% experience',0,0,.15],['Steady','+6% gathering & combat',.06,.06,0],['Quick learner','+10% experience',0,0,.1],['Resourceful','+8% gathering, +5% XP',.08,0,.05]];
+const QUESTS=[
+['Briarwood Patrol','Clear beasts from nearby woods.',1,20,30,{food:35,wood:40,coin:18},'Beasts'],
+['Forgotten Cellar','Search a ruined cellar for lost supplies.',2,38,60,{coin:45,stone:65,herbs:12},'Bandits'],
+['Wolf Den','Protect frontier paths from a wolf pack.',4,72,100,{food:100,cloth:24,coin:70},'Dire wolves'],
+['Barrow of Echoes','Recover grave relics from an ancient tomb.',7,115,150,{coin:100,stone:150,relic:1,knowledge:10},'Restless dead'],
+['Sunken Chapel','Explore the remains of a sacred sanctuary.',10,180,220,{coin:180,herbs:50,crystal:10,relic:2},'Wraiths'],
+['Goblin Hold','Raid a fortified goblin stronghold.',14,300,300,{iron:25,coin:280,brick:80,relic:3},'Goblins'],
+['Frostgate Ruins','Recover enchanted treasure from the north.',20,520,420,{crystal:30,coin:500,knowledge:75,relic:5},'Frost spirits'],
+['The Hollow Keep','Defeat the guardians of an ancient fortress.',28,800,600,{coin:900,brick:250,iron:90,relic:8},'Hollow knights'],
+['Wyrm’s Ascent','Climb a mountain lair and face a great wyrm.',40,1300,900,{coin:1500,crystal:100,iron:180,relic:15},'Wyrm'],
+['Citadel of Night','Recover legendary treasure deep within a lost city.',55,2100,1500,{coin:3000,brick:500,knowledge:300,relic:28},'Night guardians'],
+['The Astral Vault','Enter the ancient otherworldly vault.',70,3200,2400,{coin:5500,crystal:350,knowledge:600,relic:50},'Astral sentinels'],
+['Crown of the Elder King','A vast legendary expedition for the finest champions.',90,4800,3600,{coin:10000,crystal:700,iron:600,relic:90},'Ancient king']
+];
+const RESEARCH=[
+['forestry','Woodcraft',2,{wood:100,coin:25},'Gathering production +15%','production',.15],
+['agriculture','Crop Rotation',3,{food:160,wood:80},'Food production +20%','food',.2],
+['guilds','Guild Charters',6,{coin:120,planks:30},'Crafting production +20%','craft',.2],
+['drill','Militia Drills',7,{food:120,coin:100},'Combat power +15%','combat',.15],
+['roads','Frontier Survey',10,{stone:180,coin:150,knowledge:20},'Claim radius +20 tiles','territory',20],
+['scholar','Apprenticeship',12,{knowledge:60,coin:150},'Villager XP +25%','xp',.25],
+['trade','Silk Road',15,{coin:400,cloth:60,knowledge:35},'Silver production +40%','coin',.4],
+['masonry','Master Masonry',20,{brick:150,knowledge:90},'Building costs −10%','discount',.1],
+['war','Royal Tactics',25,{iron:100,knowledge:180,coin:500},'Combat power +25%','combat',.25],
+['plenty','Age of Plenty',32,{food:1200,knowledge:220,coin:800},'All production +20%','production',.2],
+['legacy','Ancient Wisdom',45,{relic:12,knowledge:500,crystal:100},'Villager XP +40%','xp',.4],
+['imperial','Imperial Architecture',60,{brick:1800,knowledge:800,coin:2800},'Building costs −15%','discount',.15],
+['ascension','Arcane Ascension',80,{crystal:500,relic:50,knowledge:1400},'Combat power +35%','combat',.35]
+];
+const RANKS=[[1,'Founders’ Camp'],[5,'Homestead'],[10,'Hamlet'],[20,'Village'],[30,'Township'],[40,'Fortified Town'],[50,'Free City'],[60,'Royal City'],[75,'Realm'],[90,'Grand Kingdom'],[100,'Elder Empire']];
+const ACH=[['first','First Foundations','Build 5 structures',s=>s.stats.built>=5,{wood:60,stone:40}],['citizens','A People’s Home','Recruit 15 villagers',s=>s.people.length>=15,{food:200,coin:100}],['warband','Adventurers’ Guild','Complete 5 successful quests',s=>s.stats.wins>=5,{coin:200,iron:20}],['stone','Age of Stone','Reach hall level 20',s=>hall().level>=20,{brick:150,stone:300}],['castle','Crowned in Stone','Build a Royal Castle',s=>s.buildings.some(b=>b.type==='castle'),{coin:800,relic:10}],['metropolis','The Great City','Build 150 structures',s=>s.buildings.length>=150,{stone:1000,brick:300}],['heroes','Legendary Company','Train a villager to level 50',s=>s.people.some(p=>p.level>=50),{relic:20,crystal:120}],['realm','Beyond the Horizon','Build 10 outposts',s=>s.buildings.filter(b=>b.type==='outpost').length>=10,{coin:1500,planks:300}],['empire','Elder Empire','Reach hall level 100',s=>hall().level>=100,{coin:10000,relic:100}]];
