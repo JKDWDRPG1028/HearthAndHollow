@@ -1,4 +1,4 @@
-# Hearth & Hollow — v1.2 · The Realm Charter
+# Hearth & Hollow — v1.2.1 · The Realm Charter
 An original, offline-friendly, single-player isometric medieval settlement and idle RPG. No paid service, API keys, backend server, or external art downloads are required.
 
 ## Deploy on GitHub Pages
@@ -15,6 +15,11 @@ You can also serve the same files locally: run `python -m http.server 8000` from
 - From V1.0 or for a fresh installation, use the full V1.2 archive.
 - Commit, wait for Pages to publish, then refresh/reopen the game while connected to the internet. The offline cache version has changed.
 - V1.2 retains the V1.1 save key, schema version, world and graphics preferences; new fields are filled during migration. Existing Hall levels are respected. Charters apply only when progressing through future thresholds, not retroactively.
+
+## V1.2.1 display fix
+- The map canvas follows its real on-screen dimensions through orientation and browser layout changes; graphics are rendered with the correct aspect ratio.
+- Short landscape screens use smaller controls and a narrower management panel to give the map more room.
+- From V1.2, the display-fix-only ZIP replaces renderer.js, style.css, and sw.js. No economy, progression, art or save changes.
 
 ## New in V1.2
 - Eleven realm charters at Hall levels 5, 10, 15, 20, 30, 40, 50, 60, 75, 90 and 100 require increasingly developed population, workplaces, industry, research and landmarks. The first four require specific staffed industries. Current requirements and suggested next steps are shown in Build.

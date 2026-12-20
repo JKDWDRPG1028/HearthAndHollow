@@ -1,7 +1,24 @@
 'use strict';
 let canvas=document.getElementById('map'),ctx=canvas.getContext('2d',{alpha:false}), W=0,H=0,DPR=1,cam={x:CENTER,y:CENTER,z:1}, selected=null, placeType=null, hoverTile=null, pointerMap=new Map(), moved=false, pinch=null, lastFrame=0, hitPeople=[], hitBuildings=[], renderStats={tiles:0,objects:0};
 const TW=26,TH=13;
-function resize(){let r=canvas.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(QUALITY[graphics.quality].dpr,devicePixelRatio||1);canvas.width=Math.max(1,Math.round(W*DPR));canvas.height=Math.max(1,Math.round(H*DPR));ctx.imageSmoothingEnabled=false}
+// The canvas drawing buffer must track its *actual rendered area*, not the
+// device's viewport. Mobile browsers can settle their layout after a resize.
+function resize(r=canvas.getBoundingClientRect()){
+ const w=r.width,h=r.height;
+ if(!(w>0&&h>0)){W=0;H=0;return false}
+ const dpr=Math.min(QUALITY[graphics.quality].dpr,devicePixelRatio||1),
+       bw=Math.max(1,Math.round(w*dpr)),bh=Math.max(1,Math.round(h*dpr));
+ const layoutChanged=W!==w||H!==h;
+ if(!layoutChanged&&DPR===dpr&&canvas.width===bw&&canvas.height===bh)return false;
+ W=w;H=h;DPR=dpr;
+ // Avoid clearing/context resets when only the fractional CSS size changed.
+ if(canvas.width!==bw)canvas.width=bw;
+ if(canvas.height!==bh)canvas.height=bh;
+ ctx.imageSmoothingEnabled=false;
+ if(layoutChanged){hitPeople=[];hitBuildings=[];hoverTile=null;pointerMap.clear();pinch=null;moved=true}
+ lastFrame=-Infinity;
+ return true;
+}
 function screen(x,y){return [(x-y-cam.x+cam.y)*TW*cam.z+W/2, (x+y-cam.x-cam.y)*TH*cam.z+H/2]}
 function world(px,py){let a=(px-W/2)/(TW*cam.z),b=(py-H/2)/(TH*cam.z);return {x:cam.x+(a+b)/2,y:cam.y+(b-a)/2}}
 function tileAt(px,py){let p=world(px,py);return{x:Math.round(p.x),y:Math.round(p.y)}}
@@ -66,8 +83,9 @@ function drawWeather(time,fx,weather){if(!graphics.weather||!fx||cam.z<.55||weat
  ctx.restore()
 }
 function drawFrame(time){
- requestAnimationFrame(drawFrame);let q=QUALITY[graphics.quality],interval=Math.max(q.ms,cam.z<.5?85:0);if(!S||!W||time-lastFrame<interval)return;lastFrame=time;let start=performance.now();let season=worldSeason(),detail=q.terrainDetail&&cam.z>=.68,fx=cam.z<.55?0:q.fx;let estimate=(W/(TW*CHUNK*cam.z)+2)*(H/(TH*CHUNK*cam.z)+2),fullBytes=(TW*CHUNK*2+4)*(TH*CHUNK*2+4)*4;let res=cam.z<.52?.25:detail&&(cam.z>=1.1||estimate*fullBytes<q.chunkBytes*.88)?1:.5,env=season+'/'+detail+'/'+res;if(lastEnvironment!==env){lastEnvironment=env}
- ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle=season==='Winter'?'#a4b5a6':'#4f6d47';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam.z,cam.z);ctx.translate(-(cam.x-cam.y)*TW,-(cam.x+cam.y)*TH);
+ requestAnimationFrame(drawFrame);let q=QUALITY[graphics.quality],interval=Math.max(q.ms,cam.z<.5?85:0);if(!S||time-lastFrame<interval)return;resize();if(!W||!H)return;lastFrame=time;let start=performance.now();let season=worldSeason(),detail=q.terrainDetail&&cam.z>=.68,fx=cam.z<.55?0:q.fx;let estimate=(W/(TW*CHUNK*cam.z)+2)*(H/(TH*CHUNK*cam.z)+2),fullBytes=(TW*CHUNK*2+4)*(TH*CHUNK*2+4)*4;let res=cam.z<.52?.25:detail&&(cam.z>=1.1||estimate*fullBytes<q.chunkBytes*.88)?1:.5,env=season+'/'+detail+'/'+res;if(lastEnvironment!==env){lastEnvironment=env}
+ // Match the exact CSS-to-buffer ratio on each axis, including rounded pixels.
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle=season==='Winter'?'#a4b5a6':'#4f6d47';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam.z,cam.z);ctx.translate(-(cam.x-cam.y)*TW,-(cam.x+cam.y)*TH);
  let g=ctx,{minX,maxX,minY,maxY}=visibleBounds(),objects=[],seen=new Set(),water=[],lights=[],miniNature=[],tiles=0,cs=0;hitPeople=[];hitBuildings=[];
  let bounds={left:-100*cam.z-15,right:W+100*cam.z+15,top:-70*cam.z-15,bottom:H+170*cam.z+15};
  for(let cx=Math.floor(minX/CHUNK);cx<=Math.floor(maxX/CHUNK);cx++)for(let cy=Math.floor(minY/CHUNK);cy<=Math.floor(maxY/CHUNK);cy++){
@@ -108,7 +126,7 @@ function cameraSave(){S.camera={...cam}}
 function focus(x,y,z=cam.z){cam.x=clamp(x,0,WORLD-1);cam.y=clamp(y,0,WORLD-1);cam.z=clamp(z,.34,2.6);cameraSave();updateMapInfo()}
 function zoomAt(z,x=W/2,y=H/2){let old=world(x,y);cam.z=clamp(z,.34,2.6);let next=world(x,y);focus(cam.x+old.x-next.x,cam.y+old.y-next.y)}
 function updateMapInfo(){document.getElementById('coords').textContent='X '+Math.round(cam.x)+' · Y '+Math.round(cam.y);document.getElementById('scaleLabel').textContent=Math.round(cam.z*100)+'%';document.getElementById('mapHint').textContent=biomeAt(cam.x,cam.y)+' · drag to explore'}
-function evPos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function evPos(e){let r=canvas.getBoundingClientRect();resize(r);return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function onMapTap(x,y){let t=tileAt(x,y);if(placeType){let result=addBuilding(placeType,t.x,t.y);if(typeof result==='string'){notifyMsg(result);return}if(repeatPlacement){hoverTile=null;selected=null;notifyMsg(B[result.type].name+' built · tap another tile');refresh(false);save();return}placeType=null;hoverTile=null;document.getElementById('placement').hidden=true;selected={kind:'building',id:result.id};tab='build';notifyMsg(B[result.type].name+' built');refresh(true);save();return}
 let person=[...hitPeople].reverse().find(p=>Math.hypot(p.x-x,p.y-y)<Math.max(9,10*cam.z));if(person){selectPerson(person.id);return}let id=occupied.get(key(t.x,t.y));if(!id){let b=[...hitBuildings].reverse().find(b=>Math.abs(x-b.x)<b.w*.8&&y<b.y+b.w*.19&&y>b.y-b.h*.7);id=b?.id}if(id){selectBuilding(id)}else{selected=null;refresh(true)}}
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);let p=evPos(e);pointerMap.set(e.pointerId,p);if(pointerMap.size===1){moved=false;pinch=null}else if(pointerMap.size===2){let [a,b]=[...pointerMap.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};moved=true}});
@@ -116,5 +134,12 @@ canvas.addEventListener('pointermove',e=>{let p=evPos(e);hoverTile=tileAt(p.x,p.
 function endPointer(e){let p=evPos(e),tap=pointerMap.size===1&&!moved&&e.type==='pointerup';pointerMap.delete(e.pointerId);if(pointerMap.size<2)pinch=null;if(tap)onMapTap(p.x,p.y)}
 canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();let p=evPos(e);zoomAt(cam.z*Math.exp(-e.deltaY*.001),p.x,p.y)},{passive:false});
-window.addEventListener('resize',resize);
+window.addEventListener('resize',()=>resize());
+// Observe the actual canvas box: Safari's window resize can fire before
+// orientation changes, split-view or dynamic browser chrome finish layout.
+if(typeof ResizeObserver==='function'){
+ const mapResizeObserver=new ResizeObserver(()=>resize());
+ mapResizeObserver.observe(canvas);
+}
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>resize());
 function initRenderer(){cam={...S.camera};focus(cam.x,cam.y,cam.z);resize();requestAnimationFrame(drawFrame)}
