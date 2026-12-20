@@ -11,7 +11,7 @@ def('cottage','Cottage','Housing',1,1,{wood:35,stone:10},'A warm home for new se
 def('fire','Common Hearth','Culture',1,1,{wood:20,stone:12},'A gathering place and morale bonus.',{morale:2,style:'fire'});
 def('road','Stone Path','Stoneworks',1,1,{stone:3},'A decorative path connecting your settlement.',{max:1,style:'road'});
 def('lumber','Woodcutter’s Camp','Gathering',1,1,{wood:35,stone:8},'Woodsmen gather timber.',{role:'Woodsman',out:{wood:16},style:'lumber'});
-def('farm','Farmstead','Gathering',1,2,{wood:45,stone:12},'Farmers grow food for the village.',{role:'Farmer',out:{food:23},style:'farm'});
+def('farm','Farmstead','Gathering',1,2,{wood:45,stone:12},'Farmers grow food for the village.',{role:'Farmer',out:{food:20},style:'farm'});
 def('quarry','Quarry','Gathering',2,2,{wood:60,stone:15},'Masons extract stone.',{role:'Mason',out:{stone:17},style:'quarry'});
 def('hunt','Hunter’s Lodge','Gathering',2,1,{wood:65,stone:15},'Hunters bring meat and hides.',{role:'Hunter',out:{food:14,cloth:4},style:'house'});
 def('herb','Herbal Garden','Gathering',3,1,{wood:50,stone:25},'Herbalists cultivate healing plants.',{role:'Herbalist',out:{herbs:12},style:'garden'});
@@ -41,16 +41,16 @@ def('palace','High King’s Palace','Landmarks',48,4,{stone:3400,brick:1200,iron
 def('sanctum','Astral Sanctum','Landmarks',60,4,{stone:5500,brick:2300,iron:550,crystal:500,relic:35,knowledge:1000},'An astonishing monument to arcane mastery. Trains Archmages.',{train:['Archmage'],morale:25,role:'Archmage',out:{crystal:30},style:'sanctum'});
 def('bastion','Imperial Bastion','Landmarks',75,4,{stone:8500,brick:3200,iron:800,coin:4500,relic:65},'An immense, richly fortified imperial stronghold.',{train:['Champion'],cap:70,morale:30,style:'castle'});
 const ROLE={
-Laborer:{icon:'♟',desc:'General labor and gathering',base:{wood:2,stone:1,food:2}},
+Laborer:{icon:'♟',desc:'General labor and gathering',base:{wood:1.8,stone:1.2,food:1.5}},
 Woodsman:{icon:'🪓',desc:'Timber gathering'},Farmer:{icon:'🌾',desc:'Food production'},Mason:{icon:'⛏',desc:'Stone gathering'},Hunter:{icon:'🏹',desc:'Hunting and ranged combat',combat:12},Herbalist:{icon:'🌿',desc:'Herb gathering'},Fisher:{icon:'🐟',desc:'Fishing'},Carpenter:{icon:'🪚',desc:'Plank production'},Miner:{icon:'⛏',desc:'Ore extraction'},Merchant:{icon:'🟡',desc:'Silver trade'},Stonemason:{icon:'▧',desc:'Masonry'},Smith:{icon:'⚒',desc:'Iron production'},Weaver:{icon:'🧵',desc:'Textile production'},Scholar:{icon:'📖',desc:'Knowledge research'},Alchemist:{icon:'⚗',desc:'Aether refinement'},Sage:{icon:'✦',desc:'Advanced lore'},Warrior:{icon:'⚔',desc:'Frontline fighter',combat:23},Guard:{icon:'🛡',desc:'Defensive fighter',combat:20},Scout:{icon:'◬',desc:'Treasure and exploration',combat:15,loot:.15},Archer:{icon:'🏹',desc:'Long-range fighter',combat:25},Cleric:{icon:'✚',desc:'Healing and support',combat:19,heal:true},Mage:{icon:'✧',desc:'Arcane attacker',combat:34},Knight:{icon:'♞',desc:'Elite melee fighter',combat:43},Paladin:{icon:'☼',desc:'Holy champion and healer',combat:48,heal:true},Archmage:{icon:'✴',desc:'Master of arcane combat',combat:72},Champion:{icon:'♜',desc:'Elite imperial soldier',combat:85}
 };
 const NAMES=['Aldric','Brynja','Rowan','Isolde','Edda','Leif','Maeve','Cedric','Astrid','Orin','Freya','Runa','Eirik','Mira','Torin','Sigrid','Agnes','Oswin','Elara','Dain','Hilda','Wulfric','Lyra','Ansel','Tove','Alva','Bjorn','Ivar','Nessa','Una','Rolf','Merek','Soren','Saga','Elin','Njal','Aster','Ylva','Kara','Finn'];
 const SURNAMES=['Oakhand','Stonebrook','Ashwood','Hearthborn','Fernvale','Ironroot','Briar','Moonfall','Wildmere','Riverstone','Thornfield','Ember','Frostleaf','Goldbranch','Ravenwood','Dawnridge','Wolfden','Mossgrove','Silverwing','Deepwell'];
 const TRAITS=[['Industrious','+12% gathering',.12,0,0],['Fearless','+12% combat',0,.12,0],['Curious','+15% experience',0,0,.15],['Steady','+6% gathering & combat',.06,.06,0],['Quick learner','+10% experience',0,0,.1],['Resourceful','+8% gathering, +5% XP',.08,0,.05]];
 const QUESTS=[
-['Briarwood Patrol','Clear beasts from nearby woods.',1,20,30,{food:35,wood:40,coin:18},'Beasts'],
-['Forgotten Cellar','Search a ruined cellar for lost supplies.',2,38,60,{coin:45,stone:65,herbs:12},'Bandits'],
-['Wolf Den','Protect frontier paths from a wolf pack.',4,72,100,{food:100,cloth:24,coin:70},'Dire wolves'],
+['Briarwood Patrol','Clear beasts from nearby woods.',1,20,45,{food:35,wood:40,coin:18},'Beasts'],
+['Forgotten Cellar','Search a ruined cellar for lost supplies.',2,38,75,{coin:45,stone:65,herbs:12},'Bandits'],
+['Wolf Den','Protect frontier paths from a wolf pack.',4,72,120,{food:100,cloth:24,coin:70},'Dire wolves'],
 ['Barrow of Echoes','Recover grave relics from an ancient tomb.',7,115,150,{coin:100,stone:150,relic:1,knowledge:10},'Restless dead'],
 ['Sunken Chapel','Explore the remains of a sacred sanctuary.',10,180,220,{coin:180,herbs:50,crystal:10,relic:2},'Wraiths'],
 ['Goblin Hold','Raid a fortified goblin stronghold.',14,300,300,{iron:25,coin:280,brick:80,relic:3},'Goblins'],
@@ -62,7 +62,7 @@ const QUESTS=[
 ['Crown of the Elder King','A vast legendary expedition for the finest champions.',90,4800,3600,{coin:10000,crystal:700,iron:600,relic:90},'Ancient king']
 ];
 const RESEARCH=[
-['forestry','Woodcraft',2,{wood:100,coin:25},'Gathering production +15%','production',.15],
+['forestry','Woodcraft',2,{wood:100,coin:25},'Gathering production +15%','gather',.15],
 ['agriculture','Crop Rotation',3,{food:160,wood:80},'Food production +20%','food',.2],
 ['guilds','Guild Charters',6,{coin:120,planks:30},'Crafting production +20%','craft',.2],
 ['drill','Militia Drills',7,{food:120,coin:100},'Combat power +15%','combat',.15],
@@ -77,4 +77,55 @@ const RESEARCH=[
 ['ascension','Arcane Ascension',80,{crystal:500,relic:50,knowledge:1400},'Combat power +35%','combat',.35]
 ];
 const RANKS=[[1,'Founders’ Camp'],[5,'Homestead'],[10,'Hamlet'],[20,'Village'],[30,'Township'],[40,'Fortified Town'],[50,'Free City'],[60,'Royal City'],[75,'Realm'],[90,'Grand Kingdom'],[100,'Elder Empire']];
-const ACH=[['first','First Foundations','Build 5 structures',s=>s.stats.built>=5,{wood:60,stone:40}],['citizens','A People’s Home','Recruit 15 villagers',s=>s.people.length>=15,{food:200,coin:100}],['warband','Adventurers’ Guild','Complete 5 successful quests',s=>s.stats.wins>=5,{coin:200,iron:20}],['stone','Age of Stone','Reach hall level 20',s=>hall().level>=20,{brick:150,stone:300}],['castle','Crowned in Stone','Build a Royal Castle',s=>s.buildings.some(b=>b.type==='castle'),{coin:800,relic:10}],['metropolis','The Great City','Build 150 structures',s=>s.buildings.length>=150,{stone:1000,brick:300}],['heroes','Legendary Company','Train a villager to level 50',s=>s.people.some(p=>p.level>=50),{relic:20,crystal:120}],['realm','Beyond the Horizon','Build 10 outposts',s=>s.buildings.filter(b=>b.type==='outpost').length>=10,{coin:1500,planks:300}],['empire','Elder Empire','Reach hall level 100',s=>hall().level>=100,{coin:10000,relic:100}]];
+const ACH=[['first','First Foundations','Construct 5 new functional structures',s=>s.stats.functionalBuilt>=5,{wood:60,stone:40}],['citizens','A People’s Home','Recruit 15 villagers',s=>s.people.length>=15,{food:200,coin:100}],['warband','Adventurers’ Guild','Complete 5 successful quests',s=>s.stats.wins>=5,{coin:200,iron:20}],['stone','Age of Stone','Reach hall level 20',s=>hall().level>=20,{brick:150,stone:300}],['castle','Crowned in Stone','Build a Royal Castle',s=>countBuilding('castle')>0,{coin:800,relic:10}],['metropolis','The Great City','Build 150 functional structures',s=>functionalCount()>=150,{stone:1000,brick:300}],['heroes','Legendary Company','Train a villager to level 50',s=>s.people.some(p=>p.level>=50),{relic:20,crystal:120}],['realm','Beyond the Horizon','Build 10 outposts',s=>countBuilding('outpost')>=10,{coin:1500,planks:300}],['empire','Elder Empire','Reach hall level 100',s=>hall().level>=100,{coin:10000,relic:100}]];
+
+// Charter gates apply only to reaching the stated Hall level, never retroactively.
+const CHARTERS=[
+ {level:5,title:'Homestead Charter',people:7,build:['quarry','sawmill'],staffed:['quarry','sawmill'],structures:7},
+ {level:10,title:'Trade Charter',people:12,build:['market','kiln','smith'],staffed:['market','kiln','smith'],structures:10,research:1},
+ {level:15,title:'Town Charter',people:18,build:['library','manor','apothecary'],staffed:['library','apothecary'],structures:14,research:3},
+ {level:20,title:'Stone Charter',people:25,build:['temple','mage'],staffed:['temple','mage'],structures:17,research:4},
+ {level:30,title:'Frontier Charter',people:40,build:['outpost','cathedral'],structures:22,research:5},
+ {level:40,title:'Royal Charter',people:60,build:['castle','university'],structures:28,research:6},
+ {level:50,title:'Crown Charter',people:85,build:['palace'],structures:35,research:8},
+ {level:60,title:'Grand Realm Charter',people:120,structures:42,research:9,outposts:2},
+ {level:75,title:'Dominion Charter',people:175,structures:55,research:10,outposts:3,landmarkLevel:3},
+ {level:90,title:'Kingdom Charter',people:250,structures:70,research:12,outposts:4,landmarkLevel:5,crown:true},
+ {level:100,title:'Elder Empire Charter',people:350,structures:90,research:12,outposts:5,landmarkLevel:8}
+];
+const QUEST_MODES=[
+ {name:'Standard',power:1,time:1,reward:1,xp:1,supply:1},
+ {name:'Veteran',power:1.45,time:1.35,reward:1.65,xp:1.18,supply:1.22},
+ {name:'Heroic',power:2.05,time:1.7,reward:2.6,xp:1.38,supply:1.55}
+];
+const TRADE_UNLOCK={wood:1,stone:1,food:1,herbs:1,cloth:2,planks:4,ore:5,brick:6,iron:7,knowledge:10,crystal:12};
+const TRADE_RATE={wood:1,stone:1,food:1,herbs:2,ore:2,planks:3,brick:3,iron:5,cloth:3,crystal:8,knowledge:5};
+ACH.push(
+ ['quarryWork','Hands of Stone','Assign a Mason to a Quarry',s=>s.people.some(p=>p.role==='Mason'&&p.work),{stone:30,coin:15}],
+ ['firstQuest','The First Journey','Win your first expedition',s=>s.stats.wins>=1,{coin:20,food:25}],
+ ['sawmillWork','The First Planks','Assign a Carpenter to a Sawmill',s=>s.people.some(p=>p.role==='Carpenter'&&p.work),{planks:12}],
+ ['marketWork','Open for Trade','Assign a Merchant to a Market',s=>s.people.some(p=>p.role==='Merchant'&&p.work),{coin:45}],
+ ['firstResearch','Curious Minds','Complete your first research',s=>s.research.length>=1,{wood:45,coin:15}],
+ ['homestead','A Real Homestead','Reach Hall level 5',s=>hall().level>=5,{wood:100,stone:75}],
+ ['firstGear','A Well-Equipped Settler','Equip a piece of expedition treasure',s=>s.people.some(p=>Object.keys(p.equipment||{}).length),{coin:30}],
+ ['hamlet','Voices in the Hamlet','Reach Hall level 10',s=>hall().level>=10,{planks:50,coin:60}],
+ ['master15','The Dedicated','Raise a character to level 15',s=>s.people.some(p=>p.level>=15),{coin:100,food:100}],
+ ['mastery25','Master of a Craft','Reach profession mastery 25',s=>s.people.some(p=>Object.values(p.masteries||{}).some(m=>m.level>=25)),{coin:150,knowledge:25}],
+ ['industry','Fires of Industry','Employ a Carpenter, Stonemason and Smith',s=>['Carpenter','Stonemason','Smith'].every(r=>s.people.some(p=>p.role===r&&p.work)),{planks:60,brick:60,iron:20}],
+ ['arcane','The Awakened','Build an Arcane Tower',s=>countBuilding('mage')>0,{crystal:15,knowledge:25}],
+ ['veteran','A Veteran Company','Win a Veteran expedition',s=>Object.entries(s.cleared||{}).some(([k,v])=>k.endsWith(':1')&&v>0),{coin:150,food:100}],
+ ['heroic','Against All Odds','Win a Heroic expedition',s=>Object.entries(s.cleared||{}).some(([k,v])=>k.endsWith(':2')&&v>0),{coin:300,relic:2}],
+ ['frontier','New Horizons','Construct a Frontier Outpost',s=>countBuilding('outpost')>0,{wood:200,stone:200}],
+ ['pop50','Fifty Hearths','Recruit 50 villagers',s=>s.people.length>=50,{food:600,coin:300}],
+ ['pop100','A Hundred Souls','Recruit 100 villagers',s=>s.people.length>=100,{food:1200,coin:600}],
+ ['quests25','Seasoned Adventurers','Win 25 expeditions',s=>s.stats.wins>=25,{coin:300,relic:3}],
+ ['quests100','The Wayfarers','Win 100 expeditions',s=>s.stats.wins>=100,{coin:1200,relic:8}],
+ ['research7','Age of Discovery','Complete 7 research projects',s=>s.research.length>=7,{knowledge:150,coin:200}],
+ ['researchAll','The Enlightened Realm','Complete every research project',s=>s.research.length>=RESEARCH.length,{knowledge:600,crystal:100}],
+ ['palace','The Gilded Court','Build the High King’s Palace',s=>countBuilding('palace')>0,{coin:1200,brick:350}],
+ ['pop250','City of Many Peoples','Recruit 250 villagers',s=>s.people.length>=250,{food:3000,coin:1000}],
+ ['pop500','Great Metropolis','Recruit 500 villagers',s=>s.people.length>=500,{food:5000,coin:2000}],
+ ['hero100','A Living Legend','Raise a character to level 100',s=>s.people.some(p=>p.level>=100),{relic:30,crystal:200}],
+ ['mythic','Touched by Myth','Discover Mythic equipment',s=>s.loot.some(i=>i.rarity===5)||s.people.some(p=>Object.values(p.equipment||{}).some(i=>i.rarity===5)),{relic:10,coin:500}],
+ ['bastion','Walls of the Empire','Build an Imperial Bastion',s=>countBuilding('bastion')>0,{coin:2000,iron:250}]
+);

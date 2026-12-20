@@ -1,4 +1,4 @@
-# Hearth & Hollow — v1.1 · The Living Realm
+# Hearth & Hollow — v1.2 · The Realm Charter
 An original, offline-friendly, single-player isometric medieval settlement and idle RPG. No paid service, API keys, backend server, or external art downloads are required.
 
 ## Deploy on GitHub Pages
@@ -9,13 +9,24 @@ An original, offline-friendly, single-player isometric medieval settlement and i
 
 You can also serve the same files locally: run `python -m http.server 8000` from the folder, then visit `http://localhost:8000`. Opening index.html directly can work, but service workers require HTTP(S), and file-origin persistence varies across browsers.
 
-## Updating an existing V1.0 game
+## Updating an existing game
 - Before updating, open Ledger → Export JSON to make a backup.
-- Upload the full V1.1 package to the **same repository and existing GitHub Pages address**, replacing matching files and adding art.js. Or use the smaller V1.1 update-only archive, which contains only the changed files. Do not delete the existing data.js or engine.js when using the update-only archive.
-- Commit, wait for Pages to publish, then refresh/reopen the game while connected to the internet. The offline cache version is updated automatically.
-- V1.1 leaves the original game engine, resource definitions, territory rules, save schema, save keys, and progression unchanged. It stores cosmetic settings separately. Existing local V1.0 saves remain compatible when the same site origin is retained.
+- From V1.1, extract the V1.2 update-only archive and replace matching files in the **same repository and existing GitHub Pages address**. Keep all other files, especially art.js and the icons.
+- From V1.0 or for a fresh installation, use the full V1.2 archive.
+- Commit, wait for Pages to publish, then refresh/reopen the game while connected to the internet. The offline cache version has changed.
+- V1.2 retains the V1.1 save key, schema version, world and graphics preferences; new fields are filled during migration. Existing Hall levels are respected. Charters apply only when progressing through future thresholds, not retroactively.
 
-## New in V1.1
+## New in V1.2
+- Eleven realm charters at Hall levels 5, 10, 15, 20, 30, 40, 50, 60, 75, 90 and 100 require increasingly developed population, workplaces, industry, research and landmarks. The first four require specific staffed industries. Current requirements and suggested next steps are shown in Build.
+- Resource and Hall costs have been rebalanced. Feeding the settlement comes before using food for crafting. Hunger lowers morale and production rather than permanently killing villagers. Upgraded workplaces are more attractive, advanced trade unlocks gradually, and research bonuses now target their stated activities.
+- Each of the 12 expeditions has Standard, Veteran and Heroic modes (36 variants). Advance through successful clears and Hall levels. First victories earn extra rewards and guaranteed treasure. Repeated short trips no longer disproportionately grant XP. Diverse combat parties receive a synergy bonus. See the forecast before dispatching.
+- Expedition journal, suggested party, searchable roster and searchable, paginated treasure chest; unwanted treasure may be sold.
+- 36 achievements (27 new). The foundations milestone now requires newly built functional buildings rather than starter roads.
+- Searchable building catalogue, repeat placement, bulk upgrades of up to five levels on eligible buildings, bulk recruitment of 1/5/10/25 settlers, and fill-workplace action using unassigned laborers.
+- Indexed building counts, staffed-workplace production, adaptive elapsed-time simulation and less frequent autosaves for very large settlements. Large save data avoids redundant localStorage writes where IndexedDB is available.
+- Detailed audit and test report: AUDIT.md.
+
+## Graphics introduced in V1.1 (retained)
 - Original detailed isometric pixel-style graphics for all 34 buildings with architectural upgrades visible in tiers, stone courses, roof tiles, timber beams, windows, banners, battlements, crops, tool racks, etc.
 - Distinct character sprites for all 26 professions, with tools, weapons, robes, armor, and selected level/gear visual milestones.
 - Scenic foliage, detailed textured ground, rock formations, visual biomes, flowing-water highlights, smoke, fires, glowing windows, rain, mist and snow.
@@ -38,7 +49,7 @@ You can also serve the same files locally: run `python -m http.server 8000` from
 - Start around the Founders’ Hall. The Hall’s claim expands with level. At Hall 22, place Frontier Outposts anywhere on suitable dry land to claim remote districts.
 - 34 construction types; 100 Hall levels; most structures have 20 upgrade levels. Larger buildings use up to 4 × 4 tiles. Advanced unlocks include castles, cathedrals, palaces and an Imperial Bastion.
 - 26 professions; individual settlers have 100 character levels, 50 mastery levels per profession, 30 gathering and 30 combat skill ranks, and 20 equipment improvement tiers. Treasure slots: weapon/tool/charm, with six rarities from Common to Mythic.
-- Thirteen resource types, 12 repeatable expedition destinations, 13 research upgrades and 9 achievements.
+- Thirteen resource types, 12 repeatable expedition destinations with 36 difficulty variants, 13 research upgrades and 36 achievements.
 - Population ceiling: 5,000 named villagers. Structure ceiling: 100,000 (limited in practice by land, housing, economy, mobile performance and save size). The world is a design capacity, not a promise that a specific phone can render or simulate a maximally populated empire at high frame rate.
 - Time advances while open. The game simulates up to 24 hours of elapsed real time when reopened. Working villagers gather and earn XP, food is consumed and completed expeditions return. Offline time is capped intentionally. No villager permanently dies in this release.
 
@@ -54,4 +65,4 @@ Progress is stored locally per browser and site origin. IndexedDB provides a lar
 - art.js: original procedural art, texture and sprite caching
 - sw.js: offline cache
 
-Version 1.1 is a visual and renderer upgrade to the original playable foundation. Graphics are lightweight procedural pixel-style artwork; villagers use simple animated walking/commuting rather than obstacle-aware pathfinding. Building progression and quest balance are unchanged. The renderer and core game regression tests passed under a native canvas test harness, including zoom modes, seasons, 34 building types and 26 profession sprites; real iPhone browser performance has not yet been measured. Multiplayer, live combat control, detailed family/aging systems, and sound are not implemented.
+Version 1.2 is a balance, progression, management, and simulation-performance update to the original playable foundation. Graphics are lightweight procedural pixel-style artwork; villagers use simple animated walking/commuting rather than obstacle-aware pathfinding. Building progression and quest balance are updated. The renderer and core game regression tests passed under a native canvas test harness, including zoom modes, seasons, 34 building types and 26 profession sprites; real iPhone browser performance has not yet been measured. Multiplayer, live combat control, detailed family/aging systems, and sound are not implemented.
