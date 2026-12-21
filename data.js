@@ -156,3 +156,17 @@ const TASKS={
  return:{name:'Returning to camp',rate:0,roles:Object.keys(ROLE),terrain:[]},
  patrol:{name:'Guard / patrol',rate:0,roles:Object.keys(ROLE).filter(r=>ROLE[r].combat),terrain:['grass','flowers','rock','forest','pine']}
 };
+
+// Stewardship: genuine processing chains and civic construction.
+Object.assign(RES,{grain:['🌾','Grain'],flour:['◇','Flour'],bread:['🥖','Bread'],arms:['⚒','Forged kits']});
+Object.assign(ROLE,{Miller:{icon:'⚙',desc:'Mills grain into flour'},Baker:{icon:'🥖',desc:'Bakes flour into nourishing bread'},Armorer:{icon:'⚒',desc:'Forges equipment kits'}});
+def('wheatfield','Golden Wheatfield','Gathering',2,2,{wood:38,stone:8},'Farmers harvest grain. Grain is packed and carried to storage before mills can use it.',{role:'Farmer',out:{grain:1.6},style:'wheat'});
+def('grainmill','Stone Grain Mill','Crafting',3,2,{wood:72,stone:42},'Millers grind delivered grain into flour. Connect roads to make cart journeys faster.',{role:'Miller',input:{grain:1.1},out:{flour:.88},style:'grainmill'});
+def('bakery','Hearth Bakery','Crafting',3,1,{wood:58,stone:28},'Bakers turn flour and fuel into bread, which replaces part of village food consumption.',{role:'Baker',input:{flour:.65,wood:.12},out:{bread:1.15},style:'bakery'});
+def('armorer','Armorer’s Forge','Crafting',8,2,{wood:130,stone:125,planks:20,iron:8},'Armorers turn delivered iron and timber into forged kits for bespoke weapon and tool commissions.',{role:'Armorer',input:{iron:.32,wood:.22},out:{arms:.25},style:'armorer'});
+def('well','Village Well','Culture',2,1,{wood:16,stone:32},'A stone well and a place for neighbors to meet.',{morale:1,style:'well',max:5});
+def('orchard','Orchard Garden','Culture',4,2,{wood:40,stone:16},'A quiet orchard for neighbors to visit and relax.',{morale:3,style:'orchard',max:5});
+def('plaza','Civic Square','Culture',7,2,{stone:100,brick:15,coin:25},'A decorated public square for fellowship and festivals.',{morale:4,style:'plaza',max:5});
+def('lantern','Roadside Lantern','Stoneworks',3,1,{wood:8,stone:4,coin:3},'A welcoming lantern that glows after dusk.',{style:'lantern',max:1});
+Object.assign(TRADE_UNLOCK,{grain:2,flour:3,bread:3,arms:8});
+Object.assign(TRADE_RATE,{grain:1.3,flour:2.2,bread:2.1,arms:12});

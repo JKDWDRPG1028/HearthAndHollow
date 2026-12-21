@@ -1,3 +1,56 @@
+# V3.1 — Elder Realms · visual integration audit
+
+## Verification
+- Compared data.js, engine.js, naval.js, adventure.js, campaign.js, frontier.js and realm.js byte-for-byte with V3.0. All seven gameplay scripts are identical. Save key/schema and 256×256 default world stay unchanged.
+- Used the actual game JavaScript and a native Canvas implementation in a Node VM, with an isolated synthetic DOM and decoded WebP atlases. All 11 sheets decoded. Rendered the fresh realm, day/night, mobile-size render buffer, detailed villager portrait, a large illustrative settlement, and real generated tactical room with fog of war.
+- Executed sprite generation for all 51 buildings × four seasons × five level inputs (1,020 cases), all 29 roles × four poses (116 cases), all nine item classes, all twenty monster types in both orientations, and all six ship types. This checks asset/render paths; it is not full progression or animation playtesting.
+- A test-only populated town of 211 structures (159 roads) with three ships rendered correctly and selected its Hall using painted-pixel hit testing. Warm frame in the native harness was about 27 ms; cold generation was about 330 ms. This is illustrative on the test machine, not a device frame-rate promise. The test town was not included as a save.
+- Native harness: fresh JSON save passed validation; started a real three-villager tactical expedition, drew the tactical map and validated its active save. Tested a simulated narrow mobile canvas and 2× device resolution; no physical device or actual browser layout was tested.
+- Replaced the service worker cache version, included every locally referenced file, and syntax-checked the modified JavaScript. Old procedural sprites remain fallbacks if artwork is unavailable.
+- The release contains 11 compressed static atlases; memory diagnostics distinguish decoded atlas memory from the preexisting bounded render cache. True browser decode overhead, touch behavior, PWA refresh and device-specific performance remain to be verified by live playtesting.
+
+## Design decisions / limitations
+- This release focuses on graphics, not balance changes. Character portraits are selected by profession; some roles share templates. Gear art represents item families rather than unique paintings per rarity; colored rarity borders and existing item names/statistics still distinguish them. Minor movement uses stance changes, not fully animated skeletal art.
+- Connected road geometry and directional bridges stay procedural; cold chunk creation and some seasonal variants can still look more stylized. Asset footprints are scaled to existing gameplay sizes so large structures do not change tile occupation.
+- Art screenshot previews are captured from the actual map renderer in the native harness, with UI omitted. The advanced kingdom is a synthetic demonstration, not an earned playthrough or a starting save. Players still begin with the same five villagers and small camp when creating a new realm.
+
+# V3.0 — The Living Realm · integration and art audit
+
+## Verified behavior
+- Actual V2.1 source generated a save with an active tactical party, a land scout party, an ongoing raid and automatic Quartermaster enabled. V3.0 validated, migrated, resumed and simulated the save for 24 hours with all systems intact.
+- Fresh realm validation, eight reachable named sites on the default world, a Hall 1 site expedition, persistent villager journal discovery, one-time site decision, supply cost, busy reservation and V2.1 repeat/return rules passed.
+- Full grain → flour → bread chain; iron/wood → forged kits → commissioned equipment; real transit and workshop buffer; save/restore while cart is away; named driver cannot be double assigned to a scout/raid/workplace. Full storage stages cargo without trapping drivers, and delivery resumes when storage space opens.
+- One-hour synthetic staffed chain run delivered 92.3 grain, 48.8 flour, 24.4 bread and 10 forged kits, with 24.4 bread consumed. This is a controlled test setup with stocked input resources, not a promise of all player rates.
+- Caravan cargo and food deducted; contract cannot be duplicated; save/restore mid-route; payment and persistent return report. Personal ambition completion, one-time XP, journal and friendships were validated. Hall 5 bread and Hall 10 trade gates checked.
+- Quartermaster compatibility, protected slots, no downgrades, unique item IDs, automatic future loot, migration and offline limits retested. In 60 seeded local scout trips, 42 returned with goods and 3 returned with equipment; outcomes depend on party/site.
+- Fresh 24-hour simulation: wood 302, stone 302, food 342, silver 120, no runaway passive gains. Storage cap checks passed; progression rewards and manual trade may exceed ordinary passive limits, as before.
+- All runtime files parse with Node, index paths and service worker cache list are consistent.
+
+## Actual rendering
+- Native Canvas renders using the actual renderer in a VM with a small simulated DOM: opening village, mid-game sample town with 51 building definitions and a manually seeded castle, all 51 high-resolution types checked for top-edge clipping, 17 original resource icons, visible scouts and persistent map discoveries, shipment routes/markers and all new stewardship views.
+- Opening preview: 1,064 visible tiles, 177 objects, 13 terrain chunks, 22.9 MB reported art/terrain cache. Sample town: 1,961 visible tiles, 501 objects, 18 chunks, 32.7 MB combined cache including previous opening frame. These are cache accounting values, not total browser memory or benchmark FPS.
+- Previews are real in-engine examples (the developed town is a test arrangement with seeded resources and buildings, NOT a playthrough or bundled player save).
+- Browser binary is unavailable in the test environment. Real Safari/iPhone gesture, layout and FPS testing remains unverified; no claim of physical-device QA. Rendering tests use native Canvas rather than a full browser. Art style is original locally generated illustrated isometric sprites; not a photorealistic or 3D engine.
+
+## Remaining limitations and design decisions
+- New-chain goods have real carts/drivers; other legacy goods retain the shared-store model. Caravans are independent merchant crews. Cargo and scout paths are saved at departure and not dynamically replanned mid-journey.
+- Relationships are simplified friendship affinity and daily visual routines, not family simulation. Workshop production is averaged over the day, so sleep does not switch farms off. Mood affects output modestly.
+- Site placement uses bounded reachable-land flood-fill. Extremely built-up legacy worlds can have fewer sites; charter trade/landmark requirements are conditional where stations are absent. No existing map size reduction or save reset is forced.
+- Economy checked with controlled simulations, but prolonged human playtesting remains important for fine-tuning. Additional content should prioritize depth of land trade, richer individual personalities, and feedback rather than uncontrolled resource inflation.
+
+---
+
+# V2.1 — Quartermaster and frontier integration audit
+
+- Fresh save, migration from a V2.0 save without frontier fields, save round-trip mid-scout, party reservation, supply deductions, return to work, route construction, repeat cap, recall, and offline catch-up tested with the actual game scripts in Node VM.
+- Gear tests verify manual locks, compatibility, no downgrades, unique object IDs, chest redistribution, automatic assignment after loot, and opt-in defaults. Gear style affinites prefer matching professions without changing the item's actual stats.
+- 60 seeded local expeditions: 42 supply-bearing returns, 3 equipment finds (conditional probability varies with party skill and visited status). Example outcomes are not a complete balancing playtest.
+- In-engine UI markup and native Canvas rendering verified for settlement overview, armory, villager actions, scouting estimates and route, party markers, persistent discovered site and field reports. Syntax checked all JavaScript. No physical iPhone/Safari test; local Chromium executable is absent, so layout/gesture regression in a real browser remains unverified.
+- Package both new scripts and the updated service worker. V2.1 preserves existing save version/key. Do not downgrade a save containing active scouting expeditions to V2.0. 
+- Design limitations: instant recall forfeits entire trip; party follows dispatch-time route (later construction does not dynamically reroute it); scouting is abstract searching, not a new playable combat mode. Existing world art remains, only scouting visual markers/paths add to it. Further improvements should focus on distinct landmark art/animation, meaningful production chains and trade/logistics, light villager schedules, and milestone pacing based on real mobile playtests.
+
+---
+
 # V2.0 — The Adventurer’s Chronicle · integration audit
 
 ## Implemented

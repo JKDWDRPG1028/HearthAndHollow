@@ -63,3 +63,90 @@
 
 .guildCard{border-color:#817557}.guildRep{display:grid;gap:3px;padding:8px 0}.guildRep small{display:flex;justify-content:space-between}.guildRep b{color:#edd29e}
  .questHero.theme-marsh{background:linear-gradient(135deg,#3b594c,#24332c)}.questHero.theme-dune{background:linear-gradient(135deg,#7c694c,#3d372a)}.questHero.theme-astral{background:linear-gradient(135deg,#61526d,#2b2c43)}
+
+/* V2.1 · tighter actionable settlement overview and frontier controls */
+.realmPulse {border-color:#667d5b;background:linear-gradient(145deg,#2c3d30,#26392c)}
+.pulseRates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.pulseRates>div {background:#18291f;border-radius:7px;padding:8px 9px;display:flex;flex-direction:column;gap:4px}
+.pulseRates b {font-size:1.13rem;font-variant-numeric:tabular-nums}
+.positive {color:#aacd96}.negative {color:#f0ac94}
+.pulseMetrics {display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;color:#b9c4ad;font-size:.82rem;padding:0 0 9px}
+.pulseMetrics b {color:#e6dcbf}
+.pulseAlert {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #51654d;font-size:.84rem}
+.pulseAlert button {flex-shrink:0}
+.armoryCard {border-left:3px solid #bdab72}
+.armoryCard .desc {margin:7px 0}.armoryCard>small {display:block;margin-top:6px}
+.gearSlot {display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gearSlotActions{display:flex;gap:4px;flex-wrap:wrap}
+.scoutModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 15px}
+.scoutMode{padding:8px 4px;font-size:.79rem;min-height:54px;white-space:normal}
+.scoutMode small{display:block;font-size:.7rem;margin-top:4px;opacity:.85}
+.scoutPlanner h4{margin-top:18px;color:#e5ca95}.scoutPlanner h4 small{float:right}
+.scoutDestination{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1c2b23;padding:10px;border-radius:7px;margin:7px 0}
+.scoutRoster{display:grid;gap:4px;margin:10px 0}
+.scoutCheck{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #455c48;border-radius:7px;background:#203126;cursor:pointer}
+.scoutCheck:has(input:checked){border-color:#c8b982;background:#3a4931}
+.scoutCheck input,.scoutRepeat input{accent-color:#b7c78d;width:18px;height:18px;flex:none}
+.scoutCheck small{display:block;margin-top:3px}
+.scoutRepeat{display:flex;align-items:center;gap:8px;margin:12px 0;color:#e0dfc4;font-size:.86rem}
+.scoutPlanner>small {display:block;margin:6px 0 10px}.scoutFocused{border-color:#d3bc7c}
+.scoutMission{border-left:3px solid #a1be87}.scoutMission>.danger{margin-top:8px}.scoutTreasure{color:#e3c77f;margin:6px 0}
+.adventureTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.adventureTabs button{white-space:normal;font-size:.83rem;padding:9px 4px}
+
+/* V3.0 — illuminated woodland / engraved brass, compact civic interface. */
+:root{--bg:#182822;--panel:#24352e;--panel2:#2c4237;--line:#53675b;--ink:#f2ead7;--muted:#b7c7b7;--gold:#e9c789;--green:#a3cda5;--red:#e9a48e}
+#top{background:linear-gradient(105deg,#1c352e,#142720);border-bottom:1px solid #a79367}
+#panel{background:linear-gradient(160deg,#2a4035,#1d2e28 65%);border-color:#84947a}
+#tabs{background:#20372e;border-bottom:1px solid #687e68}
+#tabs button.active{background:linear-gradient(145deg,#52644b,#384d3f);border-color:#c0a56e;color:#f7dca4}
+button.primary{background:linear-gradient(145deg,#d9bf88,#ac925c);border-color:#ecd7a5;color:#203328;font-weight:700}
+.card{background:linear-gradient(145deg,#30463b,#293c33);border-color:#546c5c;box-shadow:0 2px 6px #10231d22}
+h2,h3,h4{color:#f1d5a1}h3{letter-spacing:.015em}
+.section-head h2{font-size:clamp(21px,2.4vw,29px)}
+.stewardNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 10px}
+.stewardNav button{padding:8px 3px;font-size:.74rem;white-space:normal}
+.buildModes{margin:10px 0}
+.stewardFeature{padding:0;overflow:hidden;border-color:#a18a61}
+.realmBanner{display:flex;align-items:center;gap:13px;padding:16px 13px;background:radial-gradient(ellipse at 20% 50%,#6c8a65aa,transparent 70%),linear-gradient(110deg,#3a5946,#1d372e);border-bottom:1px solid #7d8f71}
+.realmBanner h3{font-size:1.38rem;margin:0}.realmBanner small{color:#b9cdb5}.crest{display:grid;place-items:center;width:42px;height:49px;border:1px solid #c5b287;border-radius:4px 4px 18px 18px;color:#f0d393;background:#345346;font-size:24px;box-shadow:inset 0 0 0 3px #60846c}
+.realmQuick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px}.realmQuick button{white-space:normal;padding:9px 4px;font-size:.8rem}
+.lifeCard,.lifeOverview{border-left:3px solid #9fb99a}
+.lifeProfile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.lifeProfile>div{padding:8px;background:#20362c;border-radius:6px;display:flex;flex-direction:column;gap:4px}.lifeCard h4{margin-top:15px}
+.milestoneCard{border-color:#a89970}.milestoneCard .goalCheck{font-size:.8rem;padding:6px 0}
+.chainFlow{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:3px;margin:12px 0}
+.chainStep{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;background:#20372e;padding:7px 3px;border-radius:7px;gap:4px}
+.chainStep small{font-size:.68rem}.chainStep button{padding:5px;font-size:.75rem}
+.chainArt{height:65px;width:100%;display:grid;place-items:center}.chainArt .buildingIcon{width:100%;max-width:95px;height:auto;max-height:65px;object-fit:contain;image-rendering:auto}
+.chainArrow{color:#b8c9a1;font-size:24px;text-align:center}
+.logisticsCard{border-left:3px solid #c4b078}.landmarkCard{border-left:3px solid #9fbc9e}.landmarkChoice{border-top:1px solid #607565;padding:10px 0;display:flex;flex-direction:column;gap:4px}.landmarkChoice button{align-self:flex-start}
+#mapExpand{font-size:20px}
+body.mapExpanded main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.mapExpanded #panel{display:none}
+@media(max-width:750px){.stewardNav button{font-size:.67rem;padding:7px 2px}.realmBanner{padding:12px}.section-head h2{font-size:21px}.realmQuick button{font-size:.75rem}.chainArt{height:53px}#mapExpand{font-size:17px}}
+@media(orientation:landscape) and (max-height:550px){#tools{gap:3px}#tools button{height:29px;width:29px}#mapExpand{font-size:15px}.realmBanner{padding:10px}.stewardNav button{font-size:.68rem}}
+.resourceArt{width:26px;height:26px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px #13241c55)}
+@media(max-width:750px){.resourceArt{width:20px;height:20px}}
+@media(orientation:landscape) and (max-height:550px){.resourceArt{width:19px;height:19px}}
+
+/* Elder Realms — subdued leather, aged bronze and hand-painted pixels. */
+:root{--bg:#1d1c19;--panel:#26251f;--panel2:#302d25;--line:#51493a;--ink:#ece1cb;--muted:#b6b0a1;--gold:#dabc83;--green:#a6b58b;--red:#d99680}
+body{background:#1d1c19;color:var(--ink)}
+#top{background:linear-gradient(105deg,#353127,#211f1b);border-color:#64523a}
+#panel{background:#26251f;border-color:#5d513e}
+#tabs{background:#2c2922;border-color:#67573e}
+#tabs button.active{background:#494032;border-color:#aa8958;color:#f2d49b}
+.card{background:linear-gradient(145deg,#373229,#2b2922);border-color:#66563f;box-shadow:0 2px 8px #130f0a33}
+button{background:#40382c;border-color:#746044}
+button:hover{background:#524531}
+button.primary{background:#755733;color:#fff1d6;border-color:#aa8250}
+.resource{background:#211f19;border-color:#544b37}
+.buildingIcon,.personIcon{background:radial-gradient(ellipse,#4d4434,#241f1a);border-color:#766143}
+#mapTop .maplabel,#mapBottom,#tools button{background:#28251de6;border-color:#63553d}
+.personIcon{overflow:hidden}.personIcon .elderPortrait{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.elderPortraitFrame{width:min(100%,260px);aspect-ratio:1;margin:0 auto 12px;border:1px solid #927448;border-radius:8px;overflow:hidden;background:#231f1a;box-shadow:0 0 20px #120e0a80}
+.elderProfileArt{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
+.elderProfile .row{align-items:center}
+.elderGearIcon{width:42px;height:42px;object-fit:contain;vertical-align:middle;border-radius:5px;image-rendering:pixelated;margin-right:6px;flex-shrink:0}
+
+.tacPortrait{width:32px;height:32px;flex-shrink:0}.gearSlot{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.gearSlot .grow{min-width:100px}.gearSlotActions{margin-left:auto}
+@media(max-width:450px){.tacPortrait{display:none}.elderGearIcon{width:36px;height:36px}.elderPortraitFrame{max-width:210px}}

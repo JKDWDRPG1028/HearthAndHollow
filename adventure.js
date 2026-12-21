@@ -199,7 +199,7 @@ function activeEndRound(){
 }
 function grantActiveLoot(a,site){
  let rank=site.rank,first=!activeClear(site.id,a.mode),r=hash(a.id,a.seed,71)%100,rare=Math.min(5,Math.max(0,rank-2)+(r>78?1:0)+(a.mode?1:0));if(rank===1)rare=Math.min(1,rare);if(!first&&r<65)return'';
- let idx=hash(a.id,rank,58)%ITEM_TYPES.length,t=ITEM_TYPES[idx],item={id:S.nextLoot++,slot:t[0],name:ITEM_RARITIES[rare]+' '+t[1],rarity:rare,combat:0,gather:0};item[t[2]]=Number(Math.min(.85,.04*(rare+1)+rank*.018+(a.mode?.025:0)).toFixed(3));if(S.loot.length<2000){S.loot.push(item);return item.name}reward({coin:treasureValue(item)});return item.name+' (sold)';
+ let idx=hash(a.id,rank,58)%ITEM_TYPES.length,t=ITEM_TYPES[idx],item={id:S.nextLoot++,slot:t[0],name:ITEM_RARITIES[rare]+' '+t[1],rarity:rare,combat:0,gather:0};item[t[2]]=Number(Math.min(.85,.04*(rare+1)+rank*.018+(a.mode?.025:0)).toFixed(3));if(storeTreasure(item)){return item.name}reward({coin:treasureValue(item)});return item.name+' (sold)';
 }
 function finishAdventure(outcome){
  let a=S.adventure;if(!a)return;let site=activeSite(),victory=outcome==='victory',first=victory&&!activeClear(site.id,a.mode),gains={},item='';
@@ -213,9 +213,9 @@ function finishAdventure(outcome){
   c.history.unshift({site:site.id,outcome,day:Math.floor(S.elapsed/720)+1,kills:u.kills});c.history=c.history.slice(0,12);
  }
  let entry={site:site.id,mode:a.mode,outcome,first,people:a.room.units.map(u=>u.id),kills:a.kills,turns:a.turns,xp,gains,item,ended:S.elapsed};
- S.activeHistory.unshift(entry);S.activeHistory=S.activeHistory.slice(0,40);S.adventure=null;log((victory?'Victory at ':outcome==='retreat'?'Party withdrew from ':'Party rescued from ')+site.name+(item?' — '+item:''));dirty=true;return entry;
+ S.activeHistory.unshift(entry);S.activeHistory=S.activeHistory.slice(0,40);S.adventure=null;queueArmory();flushArmory();log((victory?'Victory at ':outcome==='retreat'?'Party withdrew from ':'Party rescued from ')+site.name+(item?' — '+item:''));dirty=true;return entry;
 }
-function adventureDefaults(s){s.adventure=s.adventure||null;s.nextAdventure=s.nextAdventure||1;s.activeClears=s.activeClears||{};s.activeHistory=s.activeHistory||[];s.campaign=s.campaign||{chapter:0,event:null,nextEvent:0,seen:0};return guildDefaults(s)}
+function adventureDefaults(s){s.adventure=s.adventure||null;s.nextAdventure=s.nextAdventure||1;s.activeClears=s.activeClears||{};s.activeHistory=s.activeHistory||[];s.campaign=s.campaign||{chapter:0,event:null,nextEvent:0,seen:0};return realmDefaults(frontierDefaults(guildDefaults(s)))}
 function hasActiveVillager(s,p){return p.quest===ACTIVE_QUEST_ID&&Array.isArray(s.adventure?.room?.units)&&s.adventure.room.units.some(u=>u.id===p.id)}
 function validateAdventure(s){
  if(s.nextAdventure===undefined)return !s.adventure&&!s.people.some(p=>p.quest===ACTIVE_QUEST_ID);

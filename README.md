@@ -1,8 +1,88 @@
-# Hearth & Hollow — V2.0 · The Adventurer’s Chronicle
+# Hearth & Hollow — V3.1 · Elder Realms
 
 An original, offline-friendly, single-player medieval settlement and idle RPG. No server, account, paid API, or remote art assets are required.
 
-## V2.0 — The Adventurer’s Chronicle
+
+## V3.1 — Elder Realms art overhaul
+
+**Installation:** Before updating, export your existing realm in **Ledger → Export JSON backup → Download JSON**. If you already have V3.0, upload the contents of the V3.1 update-only ZIP to the same repository root, replacing matching files. For a fresh install or an older game, use the full ZIP. Keep all eleven `elder-*.webp` files, both `elder-art.js` and `elder-atlas.js`, and the updated `sw.js` together with `index.html`. The pack is flat, so no artwork subfolders are needed. After GitHub Pages finishes publishing, reload the game. The service worker changes cache version to 3.1.0 so the old visuals are not retained indefinitely. Opening the local HTML file also works with the existing local-file limitations of browser storage.
+
+**Nothing has been reset.** The game rules, progression, storage limits, assignment and delivery systems, scouting, auto-equipment, raids, tactical adventure, naval travel, world generation and JSON save schema are unchanged from V3.0. Existing V3.0 progress remains valid at the same site origin. The option to start over is still available in the Ledger, but is not required.
+
+### What changed visually
+- Eleven original compressed artwork atlases: 169 original generated painterly pixel-art cells (including material textures, character portraits, world sprites, gear, monsters, buildings, ships, ruins, and vegetation). All are bundled locally; there are no external image requests.
+- Realistically proportioned buildings with expressive weathered timber, roof tiles and masonry, including distinct cottages, workshops, farms, royal landmarks and waterfront facilities. Hall stages have different silhouettes, and selected building families advance with foundations, banners, and new materials.
+- Richly textured meadow, forest, snow, autumn, cobblestone and water. Tile geometry and exact waterfront rules remain the same. Shore edges derive from the actual river grid, not art boundaries. Trees, ruins, camps and ships now share the same atmospheric material palette.
+- Detailed role-based portraits in villager profiles, readable miniatures on the map, subtle motion poses, illustrated gear in the treasure chest and equipped slots, textured tactical floors, more realistic enemies, and darker, bronze-and-leather UI colors.
+- Tall buildings are selectable by their actually rendered opaque artwork; build placement, movement orders and navigation still use the original tiles. Connected roads and bridges keep their correct functional geometry.
+- Existing day/night, season, weather, zoom and graphics controls remain. Performance mode reduces terrain detail, disables costly atmospheric effects, and keeps the new sprite artwork. Balanced is recommended on phones; Immersive provides the fullest look.
+
+### Performance & limitations
+The compressed art sheets are installed with the game, decoded once, and reused by the existing bounded sprite and terrain caches. Unavailable optional atlas images fall back to original procedural art rather than preventing the game from starting. The Graphics panel reports cached render memory separately from decoded atlas memory. Cold terrain generation may cause a brief pause during the first visit to a region; dense scenes reduce sprite resolution automatically.
+
+Portraits are profession-based original illustrations (not unique portraits of every individual), with some specialist roles sharing visual families. New world characters use small animated stance/bob variations rather than fully hand-drawn multi-angle animation. Some seasonal or upgrade variations retain procedural decorations. Actual performance on a physical iPhone/Safari has not been measured; see AUDIT.md for the native Canvas test results.
+
+## V3.0 — The Living Realm (historical release notes)
+
+This is the largest integrated design pass since the playable adventure release. The release is still a portable, dependency-free static game for GitHub Pages. No external server or asset fetch is needed.
+
+**Install:** For V2.1 users, export a JSON backup from **Ledger → Export JSON backup**, extract the V3.0 update-only archive and replace its files in the existing GitHub repository. Make sure all three new scripts (`realm.js`, `realm-ui.js`, `storybook-art.js`) are uploaded; the updated service worker references them. For a new installation or any earlier release, extract the full package into the repository root (including `.nojekyll`). Existing V2.1 progress is supported; older saves must pass the existing validation. Do not downgrade an upgraded save to V2.x; backup first. For the intended progression experience a new realm is optional.
+
+### Illustrated Elderwood
+- Original, redrawn isometric buildings in limewashed timber, hand-laid stonework, shingle/slate roofs, window shutters, roof dormers and decorated workshops. A tiered Hall becomes a fortified keep; castles, cathedral, palace, and sanctum receive detailed monumental silhouettes.
+- Original, shaded botanical tree sprites, more richly varied terrain and water colors, connected cobbled footpaths, orchard gardens, wells, civic plazas and lanterns. Working mills turn, forge sparks flicker, people and shipment carts visibly move.
+- Original resource icons, refreshed application icon, warmer UI, compact Settlement dashboard, and an expand-map control. Balanced, Immersive and Performance presets still use bounded sprite and terrain caches; new graphics are drawn locally. No raster asset downloads.
+- Use the **⛶** map button to expand / restore the viewport. Tap a villager or building to restore its inspection panel.
+
+### Start with food and purposeful jobs
+1. Regular farms continue producing ordinary food as before. A given villager remains assigned until reassigned or their workplace becomes invalid; expedition and delivery commitments temporarily suspend work. Health, storage limits and available inputs still apply. Output represents a daily average.
+2. At Hall 2 build a **Golden Wheatfield** and employ a Farmer. At Hall 3 build a **Stone Grain Mill** and a **Hearth Bakery** and assign a Miller and Baker. Grain becomes flour, flour plus fuel becomes bread. Bread can satisfy up to 65% of resident food consumption. Ordinary food remains needed.
+3. Grain, flour, bread and forged kits require physically recorded delivery trips. Workshop stock waits for a carrier. An available Laborer or worker is reserved as the named cart driver until the return leg. Each cargo carries goods to the nearest reachable Hall, granary, storehouse or outpost; roads reduce its travel time. Workshops stop when their local buffer fills. If shared storage is full goods stay reserved in a staging queue without trapping the driver. Existing wood, stone, masonry and other V2.1 outputs continue to use the original shared inventory.
+4. At Hall 8 build an **Armorer's Forge**. Iron and timber are transformed into forged kits; commission swords, bows, staffs, axes, kits or pendants. Forge level 5 and 10 unlock better commissioned gear, and the Quartermaster handles auto assignment.
+5. Open **Build → Settlement → Production** to see stock, delivered totals, carts and their drivers, and find the next workshop.
+
+### A living population
+- Every villager gains one of eight personality descriptions, one of five individual ambitions, a mood, friendship affinity, current routine and a short persistent journal. Shared homes and workplaces develop friendships over time; health, housing, food, assigned work, social ties and civic amenities influence mood and a small production multiplier.
+- Residents follow a simplified morning/work/evening/rest cycle, visit their neighbors and civic meeting places in the evening, and work at averaged rates so the idle economy is stable. Ambitions pay a one-time XP reward, not recurring free XP.
+- This is a light village-life simulation, not a complex marriage, dynasty, child-rearing or individual shopping simulation.
+
+### World journal, hazards and caravans
+- Eight authored landmark types are placed on reachable dry tiles, including a sacred willow, waystone, trading camps, barrow, cloister, fallen-star observatory and ruined keep. Select them in **Build → Settlement → World**, plan a scouting party, and discover them by reaching the tile. Each site presents a one-time decision. Some preserve shrines or lore to grant modest permanent bonuses. Named ruins and standing stones have their own original sprites.
+- Scout near a monster raid site for a riskier search and a better chance of gear. Scouting, tactical adventures, 10/20/30-person raids, and ships remain separate systems.
+- Discover Foxbridge at Hall 5 or Greyfen at Hall 12 to open trade contracts. A staffed Market is required. Cargo and food provisions leave immediately; caravans follow a visible route and return after approximately 35 or 90 minutes plus travel. Contracts rotate per in-game day and cannot be accepted twice. Existing instant trade remains available in the Ledger.
+- Departures, return times, decisions, routes, drivers, gear and inventory state persist through JSON backups and the existing 24-hour offline simulation cap.
+
+### Stewardship and difficulty
+- Five additional milestone arcs cover settlement, bread production, exploration/trade, fulfilled ambitions/forged gear, and building a sovereign kingdom.
+- The Hall 5 charter requires at least 5 locally delivered bread consumed; Hall 10 requires one returned Foxbridge caravan if its station exists; Hall 20 requires up to 3 landmark decisions; Hall 30 requires 3 fulfilled ambitions and 3 returned caravans if a trading station exists. These supplement existing Hall charters rather than allowing instant advancement with raw materials.
+- Current Chronicle chapters, actionable priorities, Ledger and save export, world atlas, profession training, building upgrades, naval routes, tactical dungeon combat, recruitment and treasure gear remain available.
+- New buildings are Wheatfield, Stone Grain Mill, Hearth Bakery, Armorer’s Forge, Village Well, Orchard Garden, Civic Square and Roadside Lantern. There are 51 building types in total, 17 tracked resources, 8 named landmarks and 5 additional stewardship milestones.
+
+### Scope notes
+- Logistics is deliberately bounded: at most 64 new-chain carts, each with a named available driver. It uses real recorded land routes and inventory delivery, but does not individually transport all legacy materials. The recorded route is kept for the journey rather than recalculated for every construction change. Trade caravans are merchant crews managed by the staffed Market; they are not assigned combat parties.
+- Real browser/device performance varies; try the existing Performance setting on lower-power phones. See AUDIT.md for the actual tested behavior and remaining limitations.
+
+## V2.1 — The Quartermaster & Frontier (previous release)
+
+**Upgrade from V2.0:** extract the V2.1 update-only package over the existing repository. Include both new scripts, `frontier.js` and `frontier-ui.js`, and replace the updated HTML, JavaScript, CSS and service worker. For any earlier version use the full archive. Keep a JSON backup before updating. Existing V2.0 equipment remains protected and existing saves are accepted without a reset.
+
+### Quartermaster
+- **People → Quartermaster**, or the Treasure chest on Adventure. Auto distribution is off by default. Enable it to distribute current gear and future loot, or review and apply recommendations manually.
+- Matches weapon and combat charms to combat professions, gathering tools and charms to productive villagers, and prefers relevant named weapon/tool styles. Never takes gear from a busy adventurer, replaces a protected slot, or downgrades a bonus. Swapped gear returns to the chest and may be passed along to another villager. No selling by the quartermaster itself; the existing 2,000-item chest overflow policy still applies.
+- Manually equipped or removed slots become protected; profile buttons toggle protection per slot. Auto equipment does not override manual builds.
+
+### Land expeditions
+- Open **Adventure → Scout the land**, or send an eligible villager from their profile. Choose one of three expedition tiers, select a dry target on the map (or Find a promising site), select a party, review food cost, travel time and discovery chances, then dispatch.
+- Local foraging (Hall 1, up to 2 villagers, 30 minutes plus travel); Frontier survey (Hall 5, up to 4, 90 minutes plus travel); Deep wilderness (Hall 12, up to 6, 4 hours plus travel). Start with one simultaneous mission; 2 at Hall 8 and 3 at Hall 20.
+- Party leaders and companions visibly travel the recorded walkable land route and return; discoverable sites are marked on the map and atlas. A party searches while at the destination. Villagers cannot produce at home or go on another raid while away. They return to their previous workplace or resume a valid field order.
+- Actual biome, role, level, gathering/combat gear and prior visits influence finds. Scouting may yield food, wood, stone, herbs, silver, and later ore, lore and relics, plus occasional Uncommon through high-rarity equipment. Empty-handed returns and minor injuries are possible; no villager deaths. Repeated visits reduce rewards and loot chances. Party can be recalled immediately (forfeit food and discoveries); stop repeating without interrupting current trip. Repeats are limited to three additional trips, each paid separately and contingent on supply and health.
+- Expedition timings use saved game simulation, including the existing 24-hour offline catch-up. Reports, known sites, party assignments, armory settings and locks are all included in JSON backups.
+
+### Presentation refinements
+- Settlement overview exposes net food/wood/stone production, local workforce, stationed workers, away count, and relevant actions. Realm objectives are grouped in a collapsible section, Maritime guidance shown in its own category. Tactical combat, scouting, and raids/voyages have separate tabs. Live refreshing maintains the current panel scroll position and expansion state.
+- This is an interaction/clarity pass, not a complete replacement of the V2.0 art engine. A future major release should emphasize handcrafted landmark sprites, richer village schedules and a coherent economy and campaign, rather than simply adding new screens.
+
+## V2.0 — The Adventurer’s Chronicle (previous release)
 
 This expansion adds a genuinely playable tactical RPG to the settlement. The original kingdom, individual villagers, waterways, resource limits, land raids and ship voyages remain connected. This is a static, original JavaScript game requiring no server or external assets.
 
