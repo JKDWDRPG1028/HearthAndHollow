@@ -1,73 +1,86 @@
-# Hearth & Hollow — v1.2.1 · The Realm Charter
-An original, offline-friendly, single-player isometric medieval settlement and idle RPG. No paid service, API keys, backend server, or external art downloads are required.
+# Hearth & Hollow — V1.4 · Rivers & Realms
 
-## Deploy on GitHub Pages
-1. Create a new GitHub repository (for example, `Hearth-Hollow`).
-2. Extract this ZIP. Upload the **contents** of the extracted folder to the root of the repository, including `index.html`, all JavaScript files, including art.js, stylesheet, icons, manifest, and service worker. You may also upload this README. Do not upload the ZIP as the only file.
-3. Commit the files. In repository Settings → Pages, select deployment from a branch, choose the main branch and root folder, and save.
-4. Once GitHub Pages publishes the site, open the resulting Pages address. On iPhone in Safari, use Share → Add to Home Screen for an app-like experience.
+An original, offline-friendly, single-player medieval settlement and idle RPG. No server, account, paid API, or remote art assets are required.
 
-You can also serve the same files locally: run `python -m http.server 8000` from the folder, then visit `http://localhost:8000`. Opening index.html directly can work, but service workers require HTTP(S), and file-origin persistence varies across browsers.
+## V1.4 — Rivers & Realms
 
-## Updating an existing game
-- Before updating, open Ledger → Export JSON to make a backup.
-- From V1.1, extract the V1.2 update-only archive and replace matching files in the **same repository and existing GitHub Pages address**. Keep all other files, especially art.js and the icons.
-- From V1.0 or for a fresh installation, use the full V1.2 archive.
-- Commit, wait for Pages to publish, then refresh/reopen the game while connected to the internet. The offline cache version has changed.
-- V1.2 retains the V1.1 save key, schema version, world and graphics preferences; new fields are filled during migration. Existing Hall levels are respected. Charters apply only when progressing through future thresholds, not retroactively.
+**Starting fresh:** Open Ledger (top right), then Start a new realm → Reset game and confirm. This is optional; installing the update does not automatically erase a prior save. Fresh worlds have two large lakes, five streams/tributaries, a wide river and a southern coast, with a bank within Hall 2 territory. Older saves retain the earlier terrain to protect existing structures. The six naval destinations require a fresh waterways realm.
 
-## V1.2.1 display fix
-- The map canvas follows its real on-screen dimensions through orientation and browser layout changes; graphics are rendered with the correct aspect ratio.
-- Short landscape screens use smaller controls and a narrower management panel to give the map more room.
-- From V1.2, the display-fix-only ZIP replaces renderer.js, style.css, and sw.js. No economy, progression, art or save changes.
+**Getting started with ships**
+1. Raise the Founders’ Hall to level 2. In Build → Maritime, use Find shoreline to bring the nearest legal riverbank into view.
+2. Place a River Dock on dry land directly adjoining water; place a Stone Path beside it. Bridge segments can cross streams and rivers and support land travel while boats pass beneath.
+3. Tap the dock and commission a River Skiff. Ship construction continues with simulation time, including up to 24 hours of offline progress.
+4. When ready, choose Plan voyage, select the destination and a crew, and review food supplies and success chance. Voyages last hours, reserve the ship and crew, and return experience, materials and possible treasure. Ships visibly follow navigable water routes and return to their reserved berth. Tap a ship on the map to inspect its home port.
+5. Expand to shipyards, harbors and naval arsenals; deep-draft boats require deep berth water and a connected deep-water route. Each waterfront structure requires shoreline access, and ships require an adjacent road. Road and bridge tiles can be linked back to town. Port berths are finite, shared shoreline tiles cannot be double-booked, and a port with ships cannot be dismantled.
 
-## New in V1.2
-- Eleven realm charters at Hall levels 5, 10, 15, 20, 30, 40, 50, 60, 75, 90 and 100 require increasingly developed population, workplaces, industry, research and landmarks. The first four require specific staffed industries. Current requirements and suggested next steps are shown in Build.
-- Resource and Hall costs have been rebalanced. Feeding the settlement comes before using food for crafting. Hunger lowers morale and production rather than permanently killing villagers. Upgraded workplaces are more attractive, advanced trade unlocks gradually, and research bonuses now target their stated activities.
-- Each of the 12 expeditions has Standard, Veteran and Heroic modes (36 variants). Advance through successful clears and Hall levels. First victories earn extra rewards and guaranteed treasure. Repeated short trips no longer disproportionately grant XP. Diverse combat parties receive a synergy bonus. See the forecast before dispatching.
-- Expedition journal, suggested party, searchable roster and searchable, paginated treasure chest; unwanted treasure may be sold.
-- 36 achievements (27 new). The foundations milestone now requires newly built functional buildings rather than starter roads.
-- Searchable building catalogue, repeat placement, bulk upgrades of up to five levels on eligible buildings, bulk recruitment of 1/5/10/25 settlers, and fill-workplace action using unassigned laborers.
-- Indexed building counts, staffed-workplace production, adaptive elapsed-time simulation and less frequent autosaves for very large settlements. Large save data avoids redundant localStorage writes where IndexedDB is available.
-- Detailed audit and test report: AUDIT.md.
+| Vessel | Hall level | Crew | Commission time | Home port minimum |
+|---|---:|---:|---:|---|
+| River Skiff | 2 | 4 | 20 min | River Dock |
+| Oak Longboat | 5 | 8 | 45 min | Shipwright’s Yard |
+| Merchant Cog | 8 | 12 | 1.5 h | Stone Harbor |
+| Riverwind Caravel | 14 | 16 | 2.5 h | Stone Harbor |
+| War Galley | 20 | 20 | 4 h | Royal Naval Arsenal |
+| Royal Carrack | 30 | 30 | 6 h | Royal Naval Arsenal |
 
-## Graphics introduced in V1.1 (retained)
-- Original detailed isometric pixel-style graphics for all 34 buildings with architectural upgrades visible in tiers, stone courses, roof tiles, timber beams, windows, banners, battlements, crops, tool racks, etc.
-- Distinct character sprites for all 26 professions, with tools, weapons, robes, armor, and selected level/gear visual milestones.
-- Scenic foliage, detailed textured ground, rock formations, visual biomes, flowing-water highlights, smoke, fires, glowing windows, rain, mist and snow.
-- Four cosmetic seasons; auto cycles every six game days, or choose a manual season. Auto day/night and optional manual daylight/night. Northern highlands visually retain winter terrain. These effects do not modify the economy or buildable terrain.
-- Tap ⚙ on the map toolbar to open graphics preferences. Performance simplifies visuals and minimizes the render resolution and effects; Balanced is the default; Immersive increases available resolution, lighting and particles. Zoomed-out forests and rocks use batch-drawn overview silhouettes, and distant terrain is rendered at reduced resolution.
-- Terrain chunks and reusable art are cached and evicted with explicit memory budgets. Performance: up to 12 MiB terrain plus 12 MiB sprite cache; Balanced: 24 + 12 MiB; Immersive: 32 + 12 MiB. These are texture-cache budgets, not total browser memory.
-- Diagnostics in graphics settings show recently visible objects and texture cache size. Real-world performance depends on the device, camera zoom, settlement density and browser.
+Six new naval expeditions range from 3–12 hours at normal difficulty. Veteran and Heroic missions extend the time further and require prior clears. A ship has its own independent crew capacity; the land raid system retains the 10/20/30 gates. These are timer-based RPG expeditions, not manually controlled sea battles. A fishing pier employs Fisher villagers on natural shorelines.
+
+**Graphics:** New original cached sprites for six waterfront structures and six vessels; differentiated stream, river, lake and ocean colors; broken foam lines, reeds and rocky shoreline details, textured decks, stone quays, rigging, sails and wakes. Balanced now enables high-resolution sprites in more close-up scenes. Immersive remains the highest quality, and Performance reduces the rendering load. No remote image dependencies.
+
+**Save & backup:** Ledger → Export JSON backup is now the first card. Use Download JSON, Share / Save to Files (if supported by the device), or Copy JSON. A manual text fallback works if clipboard permission is unavailable. Import JSON selects a saved file; Paste JSON accepts copied backup text. Always retain an external backup. The browser's download/share implementation controls the destination.
+
+## Update an existing game
+1. Open Ledger → Export JSON backup to make a backup before changing files.
+2. If you are running V1.1, V1.2, V1.2.1 or V1.3, extract the V1.4 update-only archive and replace the same files in your existing GitHub repository. Keep the existing icons, manifest and .nojekyll. For V1.0 or a new game, use the full archive.
+3. Commit the files, wait for GitHub Pages to finish publishing, and reopen or refresh the game while connected.
+4. Use the same GitHub Pages URL and browser profile. This version uses the same save key and migrates older saves.
+
+**Map migration:** New realms are 256 × 256 tiles (65,536 tiles), one sixteenth of the original area. Older realms are center-cropped to the smallest supported map that contains every existing structure. If a distant outpost or structure would be lost, the game preserves a larger map instead. Existing building coordinates are translated when the map shrinks; terrain is evaluated at the equivalent original coordinates. The camera is brought inside the new map. No structures, established Hall levels, villagers, equipment, or accumulated resource balances are deliberately deleted during migration.
+
+**Previous oversupply:** Existing stock above the new capacity is protected. Passive production stops for that resource until quantities fall below capacity. Food consumption and crafting still use existing stock. To voluntarily trim only quantities above the new storage limits, open Ledger → Resources & net flow → Review excess supplies, review the quantities, and confirm. Export first; trimming cannot be undone except by restoring a backup. For the full new difficulty curve, a fresh realm is optional (export/save your original first).
 
 ## Controls
-- Drag the map to pan; use pinch, mouse wheel, or +/− to zoom.
-- Tap a building or villager to inspect it. Use the atlas or coordinates to explore.
-- In Build, choose a construction type and tap an available tile; select the placed structure to upgrade it. Use the Hall button to progress your realm.
-- In People, recruit settlers, assign professions, train gathering/combat, and equip discovered treasure.
-- In Quests, select a party and send them to explore. More quests unlock as the Hall grows. Expeditions resolve automatically; they are not live-controlled battles.
-- Research grants permanent bonuses. The Ledger includes net resource flow, history, trade, achievements, and backup/import.
-- The pause button stops active simulation for the current session.
+- Drag to pan; pinch, wheel or +/− to zoom. The aspect ratio adapts to portrait and landscape.
+- Tap structures and villagers to inspect them. Use the atlas or Home to navigate.
+- Build: choose a structure and tap a legal location; inspect existing buildings to upgrade them or fill workplaces. Repeat placement is available.
+- People: recruit, choose professions, choose specific buildings, train, equip treasure, or issue field orders.
+- Field orders: open a villager profile, select an eligible task and tap a suitable, accessible tile inside claimed territory. The villager takes a real time-based route and begins earning output after arrival. Recall sends them back to camp along a route. Field orders replace a person's previous workplace; choose a workplace again to return to specialized production.
+- Raids: select a destination/difficulty, choose a party, inspect supplies, success chance and duration, and dispatch. Raid sites are marked on the atlas and illustrated on the map. Raids resolve automatically. Workers pause output while away, resuming assignments when they return (field workers travel back to their destination).
+- Research, trade, resource balances, storage, achievements, journal and backups are in the panels.
 
-## Scale and progression
-- 1,024 × 1,024 procedurally generated tiles (1,048,576 total), generated only as needed. Terrain is deterministic; save files hold only changes and simulation state.
-- Start around the Founders’ Hall. The Hall’s claim expands with level. At Hall 22, place Frontier Outposts anywhere on suitable dry land to claim remote districts.
-- 34 construction types; 100 Hall levels; most structures have 20 upgrade levels. Larger buildings use up to 4 × 4 tiles. Advanced unlocks include castles, cathedrals, palaces and an Imperial Bastion.
-- 26 professions; individual settlers have 100 character levels, 50 mastery levels per profession, 30 gathering and 30 combat skill ranks, and 20 equipment improvement tiers. Treasure slots: weapon/tool/charm, with six rarities from Common to Mythic.
-- Thirteen resource types, 12 repeatable expedition destinations with 36 difficulty variants, 13 research upgrades and 36 achievements.
-- Population ceiling: 5,000 named villagers. Structure ceiling: 100,000 (limited in practice by land, housing, economy, mobile performance and save size). The world is a design capacity, not a promise that a specific phone can render or simulate a maximally populated empire at high frame rate.
-- Time advances while open. The game simulates up to 24 hours of elapsed real time when reopened. Working villagers gather and earn XP, food is consumed and completed expeditions return. Offline time is capped intentionally. No villager permanently dies in this release.
+## The new economy
+Rates are in real minutes, before individual modifiers. Some examples:
 
-## Privacy and backups
-Progress is stored locally per browser and site origin. IndexedDB provides a larger durable storage path, with localStorage fallback/mirror. The game does not upload saves, and a different device/browser does not automatically share progress. Use Ledger → Export JSON often and Import JSON to restore. Browser/site data deletion can erase local saves. On shared devices, other users of the same browser profile may be able to access local progress.
+| Profession | Previous common base rate | V1.3 base rate |
+| --- | ---: | ---: |
+| Woodsman | 16 timber/min | 1.45 timber/min |
+| Mason | 17 stone/min | 1.35 stone/min |
+| Farmer | 20 food/min | 2.20 food/min |
+| Merchant | 16 silver/min | 0.80 silver/min |
 
-## Implementation
-- data.js: building, profession, quest, resource, research and achievement definitions
-- engine.js: procedural terrain, state, economy, population, upgrades, quest outcomes, loot, save validation and storage
-- renderer.js: original procedural isometric canvas art, camera and input
-- ui.js: game panels and actions
-- style.css: responsive desktop/mobile layout
-- art.js: original procedural art, texture and sprite caching
-- sw.js: offline cache
+Production from laborers and specialized buildings is reduced. Building production upgrades grant +12% per level instead of +36%; villager skill and gear modifiers grow more gradually. Productive work/training XP is significantly reduced. Full storage stops passive accumulation and prevents craftsmen from needlessly consuming inputs; productive workers earn XP. Food consumption is balanced against the reduced rates. Hunger reduces morale and output without permanently killing villagers.
 
-Version 1.2 is a balance, progression, management, and simulation-performance update to the original playable foundation. Graphics are lightweight procedural pixel-style artwork; villagers use simple animated walking/commuting rather than obstacle-aware pathfinding. Building progression and quest balance are updated. The renderer and core game regression tests passed under a native canvas test harness, including zoom modes, seasons, 34 building types and 26 profession sprites; real iPhone browser performance has not yet been measured. Multiplayer, live combat control, detailed family/aging systems, and sound are not implemented.
+Three new structures: **Storehouse** (materials), **Granary** (food), and **Treasury** (silver/lore/aether/relics). Capacity scales with Hall level and storage upgrades. Expeditions and achievements may deliver rewards over capacity; these remain safe, but passive production cannot add more until space opens. Trade purchases require space. Manage stocks through the ledger. A tiny starting camp has storage for 302 wood, 302 stone and 342 food; later settlements have substantially larger capacities.
+
+## Long-term progression
+- 100 Hall levels, 11 charters, 37 building types, 26 professions, 13 research projects, 36 achievements.
+- Hall upgrades take real construction time and finish while the game is open or during eligible offline elapsed time. Resources are paid at the start. One Hall project can be underway.
+- Charters require population, functional construction, staffed industries, research, outposts and landmarks. From Hall 10 onward, increasingly advanced raid victories are required, and late charters need distinct Veteran raid victories. Existing Hall levels are grandfathered.
+- Normal Hall-level gating, recruitment, housing, training, material chains, skills, treasure and individual character progression are retained.
+- Standard raids last 2–12 hours. Veteran raids last 1.35× as long; Heroic raids 1.7× (up to 20h24m). Each party carries food rations for the journey, allowing the rest of the settlement to keep working.
+- Party capacity: 10 initially; 20 with Hall 12 and Barracks; 30 with Hall 25 and Stone Citadel. Parallel raid slots: one initially, two at Hall 12, three at Hall 30. You may send fewer people.
+- Three difficulties for 12 destinations, first-clear loot bonuses, party synergy, defensive/healing roles, and treasure. Higher difficulties unlock through successful clears and Hall advancement.
+
+## Graphics and performance
+Refined original isometric pixel-style art: richer vegetation, shadows, terrain textures, water, building yards and storage structures, illustrated raid sites, varied character equipment, task poses and routes. Seasonal appearance, lighting and three graphics quality modes remain. Immersive (and close, light Balanced scenes) draws building, character, vegetation and raid-site geometry at twice the native sprite resolution, with automatic fallback for dense views to protect cache budgets. The map and cached art have bounded memory budgets. If a phone struggles with density or particle effects, use Performance mode.
+
+Field orders use bounded four-directional pathfinding with lower traversal cost on roads, avoiding water and solid buildings. Assigned workplace commuters visually follow cached routes; workplace production is not delayed by decorative daily commutes. If a normal commute route cannot be found, a villager stays near home visually; explicit field orders require a valid route before they can start. Simultaneous raid battles are timer-based rather than manually controlled combat.
+
+## Save & privacy
+Time advances while open; up to 24 hours elapsed time is credited on reopening. Production, construction, orders and raids share that simulation. Local IndexedDB/localStorage saves are specific to the browser and site origin; they do not sync across devices. Export JSON regularly. Do not clear website data without a backup.
+
+## Fresh GitHub Pages install
+Create a repository, extract the **full** archive, upload its contents to the repository root, commit, then enable Pages from the main branch/root. Open the Pages address in Safari or another browser. On iPhone, Share → Add to Home Screen makes an app-like icon. Do not upload only the ZIP.
+
+For local testing, run a static HTTP server from the extracted folder. No compilation or third-party downloads are needed.
+
+See AUDIT.md for test details and known limitations.

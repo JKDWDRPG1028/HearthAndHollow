@@ -1,40 +1,44 @@
-# Hearth & Hollow V1.2 — Balance and technical audit
+# V1.4 — Maritime and backup audit
 
-## Scope
-V1.1 game code, resource economy, building and professional progression, expeditions, loot, achievements, world scaling, local persistence, graphics regression, and management UI. Original graphics, world generation, and save identity are retained. No server, paid feature, or external dependency has been added.
+## Verified in local simulation and rendering tests
+- Fresh map: 65,536 tiles, 13,470 water tiles total; starter footprints dry. A legal dock exists at Hall 2. All six naval targets have a continuous deep-water route from the starter river.
+- Waterfront placement rejects inland construction; ordinary buildings cannot occupy water. Bridge tiles are walkable; existing bridge axes extend consistently.
+- Ship construction requires available materials, suitable water, road adjacency, an open reserved berth, the required Hall and appropriate port. Double-booking, dispatch before completion, under-crewing and oversized crews are rejected.
+- Ship voyage saves include a valid route. Departure reserves the crew and vessel; halfway progress changes the ship's map position; completion returns the crew and vessel and creates a journal entry. Active ships prevent home-port demolition.
+- An overnight simulation after draining stores stayed within passive production storage limits. Existing hard-economy gates and land raid limits remain.
+- All twelve new sprite types rendered via native canvas, and an actual riverbank scene was rendered at immersive quality. Cached sprites/chunks remain bounded. Balanced close zoom permits high-resolution sprites in more scenes.
+- UI functions rendered the maritime building catalog, berth/commission controls, crew limit/route and active expedition card; the Ledger first card exposes backup actions. Mock-browser export produced an actual valid JSON Blob and invoked an appended download anchor; snapshot restoration was verified.
+- An authentic V1.3 fresh save validated and migrated without changing its original terrain or building count. New JSON schema validates route shape, ship IDs and references.
+- All JavaScript passed Node syntax validation.
 
-## Findings and fixes
+## Limitations
+A real browser binary was unavailable in this execution environment. The UI and download tests used a browser API mock and the visual tests used native canvas. Native iPhone download/share behavior, real-device frame rate and GitHub Pages deployment should be verified by the player. The preview is an in-engine render, not an external concept image. Naval combat is abstracted into timed RPG outcome simulation. Ship departures require an adjacent path; a continuous road all the way to the Hall is not a hard requirement. Existing legacy realms retain old geography; reset explicitly for the full naval campaign.
 
-| Finding | V1.2 response |
-| --- | --- |
-| Waiting for resources alone made rapid expansion too easy. | Hall cost curve adjusted; eleven milestone charters require evidence of a functioning settlement and ultimately a developed realm. Earlier earned levels are preserved. |
-| Decorative starter paths counted toward the first building achievement. | Count new functional buildings instead. Existing earned achievements remain earned. |
-| Early economies produced unusually large passive food reserves without enough pressure to recruit workers thoughtfully. | Modestly lower base production and raise per-person food needs. Feed people before food-consuming crafting. Hunger reduces morale and output but is not lethal. |
-| Trading could bypass advanced manufacturing at the start. | Introduce advanced trade as Hall levels and industry unlock. Maintain a purchase/sale spread. |
-| Woodcraft research benefited unrelated activities; laborer output could diverge from reported character bonuses. | Separate the gathering bonus; account for skills, equipment, condition and relevant modifiers. |
-| The shortest expedition awarded disproportionately fast character XP. | Base expedition XP on duration and difficulty; reward first clears and make progressing to tougher tasks worthwhile. Combat specialists receive modest practice XP while idle. |
-| Little distinction between a repeated basic quest and learning a new one. | Three difficulties per destination, first-clear rewards, diverse-party bonus, injury mitigation by support roles, clearer preview, and a history of results. |
-| Huge rosters and construction plans required repetitive tapping. | Repeat construction, search/filter, grouped recruitment, affordable grouped improvements, automatic assignment of available laborers, and party suggestion. |
-| Treasure could accumulate with little management guidance. | Search, pagination, rarity identification, and confirmed selling; rare drops remain meaningful. |
-| Broad simulations recalculated decorative structures too often. | Cache counts and workplace indexes; run production through staffed workplaces; adaptive offline timestep and autosave frequency. |
-| Prior saves must remain playable. | Retain the previous schema version and storage identity; migrate missing fields and active expeditions. Save-local export remains important. |
+---
 
-## Test results
-- All 11 charter gates were checked against actual prior-level building and profession unlocks. The first gate cannot be completed with decorative structures or unstaffed workplaces alone.
-- Automated legitimate accelerated playthrough from a fresh camp, with ordinary recruitment, production, resource trading, building placement, upgrades and expedition actions, reached Hall 5 at 20 simulated minutes, Hall 10 at 84 minutes, Hall 20 at 396 minutes, and Hall 30 at 626 minutes. These are tuning observations, not required playing times or promises of progression speed. No extra resources were injected into this playthrough.
-- Tested bulk purchase cost/affordability, housing limits, workplace assignment and non-displacement, food priority, trade restrictions, research effects, and achievement logic.
-- Tested expedition difficulty unlocking, first/repeat clear XP, completion during offline elapsed time, treasure sale/equip, and save validation.
-- Generated a real V1.1 save with an active expedition, loaded it into V1.2, and verified that the expedition completed normally.
-- Synthetic large-save stress test: 50,016 total structures (predominantly roads with houses plus the starter settlement), 5,000 villagers, and 24 simulated hours processed in about 4.3 seconds in the desktop Node VM; finite nonnegative resources and valid state afterward. This is a simulation benchmark, not a phone or dense-rendering benchmark.
-- Native canvas regression: all 34 building types across upgrade tiers and four seasons; all 26 profession sprites; three graphics quality modes; camera and atlas; dense rendering; key UI panel generation; saved graphics preferences independent of gameplay.
-- All JavaScript files passed syntax checks. Full browser touch input and real iPhone performance require device playtesting. Maximum 100,000 structures is a design ceiling, not a guaranteed performance target. Late-game balance is not proven by the Hall 30 playthrough.
+# V1.3 — Refinement audit
+## Goal
+Transform the previous rapidly accumulating idle village into a longer-term management and RPG game. Preserve established players and the original static, offline-friendly, lightweight implementation.
 
-## Design decisions
-Keep the idle experience approachable: a 24-hour offline credit remains, villagers are not permanently killed, and resources are not subject to newly imposed storage caps. The charters offer reasons to expand vertically and horizontally without introducing an artificial forced waiting timer or resetting existing progress. Actual endgame difficulty should be reviewed after longer player testing.
+## Main corrections
+- Map area reduced by 93.75% for new games. Migration retains all existing structures; uses larger centered regions only when necessary. Procedural legacy terrain coordinates are translated consistently.
+- Approx. 90–95% reduction in major base workplace production rates, with proportionally reduced food upkeep. Laborers and XP progression were also slowed. Cap production to available storage, reduce upgrade multipliers, and prevent blocked manufacturing from wasting materials. Storage construction/expansion has strategic value. Old overstock and one-time raid/achievement rewards are protected rather than forcibly deleted.
+- Real-time Hall construction; prerequisite industries and victories create longer progression. Raid costs account for food rations over the journey and parties temporarily stop working.
+- Standard raids run 2–12 hours, with longer higher difficulties; 10/20/30 maximum party size unlocks progressively. Group selection and destination markers. Distant ruin art and atlas markers.
+- Exact workplace selection and terrain-specific field tasks (timber, stone, forage/hunt, herbs, riverbank fishing, patrol). Actual field-order travel before output, road-aware obstacle routing, return routes, persistent order data, and resumption after raids. Visible character commute paths and task poses, with separation among characters at entrances.
+- Improved procedural vegetation, rock and water shading, grass textures, building grounds, three distinct storage buildings and 12 raid-site illustrations. Added true double-resolution close-up sprites in Immersive or light close-up Balanced scenes, with an automatic fallback for dense views. Retained the V1.2.1 map resizing fix.
 
-## Highest-value future improvements
-1. District-level management and named settlements with individual production summaries as the empire expands.
-2. Occasional optional world events and merchant requests, so there are interesting decisions besides upgrading and waiting.
-3. A deeper expedition system: discoverable landmarks on the world map, party roles, branching encounters, boss milestones, and meaningful equipment synergies.
-4. More late-game character specialization and unique equipment effects once the core economy is proven.
-5. Real-device performance measurement and accessibility/usability polish (especially large rosters and dense cities).
+## Test observations
+Actual engine code and a native canvas test harness; no extra resources were granted during the legitimate early progression simulation.
+
+- Fresh camp production before bonuses from research: approximately 1.68 wood/min, 0.25 stone/min, 1.05 net food/min (initial workers plus ordinary laborers).
+- After 12 simulated hours without intervention: 302 wood, 302 stone, 342 food, and 120 silver; no advanced production without specialist industry. The initial balances were 260 wood, 150 stone, 240 food, 120 silver.
+- Legacy stocks of 200,000 were preserved; passive wood/stone gains stopped and residents consumed food. Optional trimming set excess to limits.
+- An automated settlement playthrough performed ordinary building, trade, recruitment, research, staffing, raid and Hall construction actions at ten-minute decision intervals. It reached Hall 5 after 4h20m and Hall 10 after 19h20m simulated elapsed time after final adjustments. Earlier V1.2 automated test reached Hall 10 in 84 minutes. These playthroughs are pacing observations, not guaranteed times or difficulty metrics.
+- All eleven charter prerequisites can be fulfilled with unlocked, prior-level buildings and raids. Synthetic tests verified the gates separately; endgame was not played all the way from level 1.
+- Verified capacity expansion, full-storage trade rejection, construction project payment and exact timer completion, the three party-size caps, hours-long raid timers, field-order path validation, arrival, recall, resume after a raid, and exact workplace assignment.
+- Migrated actual V1.2.1 save data including an active raid, high stocks, and separated outposts; verified equivalent central structure positions, preserved wide map if necessary, and accepted the new state.
+- Rendered all 37 building types over four seasons and upgrade tiers, all 26 professions with animated pose variants, and core UI panels in a native canvas harness. Verified the map buffer changed dimensions through a landscape-to-portrait layout change. Tested double-resolution geometry, cache memory bounds, and fallback to base resolution in Performance mode. JavaScript syntax checks passed.
+
+## Limitations
+The graphics remain original procedural pixel art, not 3D or a photorealistic art package. Live, interactive raid combat is not implemented; the user controls party composition, not individual strikes. Normal assigned-workplace commutes are visual; specifically ordered field trips have actual travel time and path validation. Offline processing remains capped at 24 hours. New world's effective building capacity is bounded by the number of available tiles: 65,536 at most, fewer in practice because larger structures occupy multiple tiles and water/raid sites remain unavailable. Large saves may need to keep a larger world. Existing over-leveled characters and past wealth are not reset. Real-world iPhone touch responsiveness, rendering speed, and weeks-long balance require player testing.
