@@ -1,6 +1,58 @@
-# Hearth & Hollow — V1.4 · Rivers & Realms
+# Hearth & Hollow — V2.0 · The Adventurer’s Chronicle
 
 An original, offline-friendly, single-player medieval settlement and idle RPG. No server, account, paid API, or remote art assets are required.
+
+## V2.0 — The Adventurer’s Chronicle
+
+This expansion adds a genuinely playable tactical RPG to the settlement. The original kingdom, individual villagers, waterways, resource limits, land raids and ship voyages remain connected. This is a static, original JavaScript game requiring no server or external assets.
+
+### Start playing immediately
+1. From a new Hall 1 village, open **Adventure → Explore & fight**, or select **Explore now** in the Realm Chronicle. The Briarwood Trail is unlocked from the beginning. No combat building is required.
+2. Select two to four healthy villagers. Suggest chooses a suitable company (normally three for Briarwood); the starting casual laborers are perfectly capable Pioneers. Check the food supplies and choose Enter adventure.
+3. Tap a numbered hero or their party card to select them. Each living hero receives two action points per round. Choose Move, then tap a highlighted reachable tile (one action). Tap a visible enemy in attack range to attack (one action). A hero with no actions left automatically gives control to the next ready hero.
+4. Special abilities consume one action and one focus. Pioneers can heal themselves or an adjacent ally; Warriors can cleave; Guards shield allies; Hunters/Scouts/Archers have piercing shots; Clerics/Paladins can heal and revive; Mages can blast an area. Tap the ability, then its target if required. Some abilities act immediately around the selected hero.
+5. End round lets alerted enemies move, attack or support their allies. Orange marked tiles show a guardian's telegraphed crushing attack. Get out of the indicated area or seek cover before ending the next round.
+6. Defeat the floor guardian, move beside the golden objective cache, recover it, and approach the marked exit. Tap **Descend to next floor** or **Extract victorious**. Optional caches give supplies; the Wayfarer shrine can heal the company or restore focus once per floor. Defeating all enemies gives a small bonus.
+7. Victory returns materials, experience and possible RPG equipment to your actual settlement. First clears grant a talent point to each company member; further victories earn points periodically. Defeated or retreating parties recover no unsecured XP/resources. Injured villagers recover over time or can receive field medicine (3 herbs, 6 food, +30% health).
+
+**Realm ↩** returns to the village with the adventure saved exactly as it was. Resume from Adventure whenever you like. The village continues generating materials and resolving long raids/ships while active exploration is open or suspended, within the original 24-hour offline limit. **Withdraw** ends the expedition and forfeits its unsecured loot. There is no permanent villager death in this version.
+
+### The campaign
+Each destination must be unlocked through the Hall and the preceding destination's normal victory. Veteran mode is unlocked by winning that area's normal mode and brings stronger enemies with higher rewards. Layouts, enemy placement details and reward rolls vary by expedition seed. The top-down tactical maps are separate explorable regions; the 256 × 256 realm map retains its isometric building view. Gold diamond entrance markers on the realm and atlas open the corresponding adventure.
+
+| Destination | Hall | Floors |
+| --- | ---: | ---: |
+| Briarwood Trail | 1 | 1 |
+| Lantern Barrow | 3 | 2 |
+| Ironfang Delve | 6 | 2 |
+| The Broken Keep | 10 | 2 |
+| Frostglass Sanctum | 16 | 3 |
+| Wyrmspire Depths | 25 | 3 |
+| Whisperfen Mire | 35 | 3 |
+| The Sable Mausoleum | 45 | 3 |
+| Blackiron Citadel | 55 | 3 |
+| Stormglass Vault | 65 | 4 |
+| Emberheart Chasm | 75 | 4 |
+| The Astral Throne | 90 | 4 |
+
+There are 34 floors across the normal campaign, with Veteran variants and replayable procedural layouts. Twenty monster definitions include melee foes, ranged enemies, healers and telegraphing guardians. Terrain palettes include forest, crypt, cavern, fortress, frost, ember, marsh, dune and astral environments.
+
+### Characters and the living village
+- Villagers have persistent origins, adventuring titles, individual adventure histories, kills and victory records. Existing occupation mastery, skill training, equipment, traits and health influence tactical statistics.
+- Eight three-rank adventure talents form four basic branches (constitution, attack, focus, movement) and advanced perks (shield, guardian damage, special-ability power and vision). Advanced talents require rank 2 of their associated basic talent. To learn one, open People → selected villager → Adventure talents.
+- Fourteen Realm Chronicle chapters connect settlement construction, maritime development and active exploration. Claim each once upon completion.
+- Village news offers two consequential choices or the option to decline. A visible visitor cart appears near camp while an event awaits resolution. One event can remain pending offline; no multiple-event surprise penalties. Further events appear approximately 30–45 real-world minutes after a choice.
+- Renewable fellowship contracts offer active-adventure, successful combat, or delivery objectives. Choose one patron at a time; claim to earn reputation and supplies, and unlock progressively higher contract ranks. New contracts appear 15 minutes after completion.
+- Seasons now influence passive timber and food production: winter reduces food output by 15% and timber by 7%; autumn gives a modest harvest bonus. Storage limits and worker upkeep remain. Missions require food and villagers cease passive production while away.
+- Active adventure art includes original scenery, distinct monster silhouettes, area warnings, fog-of-war, visible/remembered terrain, movement highlights, attack animations, hit numbers, health bars, and shrines/caches. Realm art keeps the original detailed isometric style with adventuring entrances and visiting cart artwork.
+
+### Existing save / JSON migration
+The original save key remains active. A V1.4 save can be restored and initialized with the new campaign, while preserving its kingdom and prior history. Older maps remain legacy terrain as before. For the intended opening experience, back up before using **Ledger → Start a new realm → Reset game**. V2.0 also includes the full tactical battle state in JSON exports, so a party can resume mid-adventure after import. A V2.0 save containing an active adventure should not be downgraded to V1.x.
+
+### Controls at a glance
+- Realm: drag/pinch; tap structures or villagers, use Atlas or Home. Gold adventure markers lead to tactical destinations.
+- Adventures: tap party card, highlighted tile, enemy, or ability target. End round when ready. Keyboard numbers 1–4 choose party members, E ends the round, Esc returns to the realm.
+- Mobile: the tactical map remains square, fits the available viewport, and has a separate scrollable panel. The actual browser/share behavior is controlled by the device.
 
 ## V1.4 — Rivers & Realms
 
@@ -30,7 +82,7 @@ Six new naval expeditions range from 3–12 hours at normal difficulty. Veteran 
 
 ## Update an existing game
 1. Open Ledger → Export JSON backup to make a backup before changing files.
-2. If you are running V1.1, V1.2, V1.2.1 or V1.3, extract the V1.4 update-only archive and replace the same files in your existing GitHub repository. Keep the existing icons, manifest and .nojekyll. For V1.0 or a new game, use the full archive.
+2. If you are running V1.4, extract the V2.0 update-only archive and replace the same files in your existing GitHub repository. Keep the existing icons, manifest and .nojekyll. For an earlier release or a new game, use the complete V2.0 archive.
 3. Commit the files, wait for GitHub Pages to finish publishing, and reopen or refresh the game while connected.
 4. Use the same GitHub Pages URL and browser profile. This version uses the same save key and migrates older saves.
 

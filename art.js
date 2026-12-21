@@ -265,3 +265,12 @@ function spriteShip(ship,dir=1,detail=true,res=1){
  let tier=SHIPS[ship.type].tier,construct=ship.ready>S.elapsed,ox=48,oy=67;
  let c=artCached('ship/'+tier+'/'+dir+'/'+Number(construct)+'/'+Number(detail)+'/'+res,96*res,90*res,g=>{g.scale(res,res);g.translate(ox,oy);artEllipse(g,1,2,14+tier*3,5+tier*.5,'#143b4c55');g.scale(dir,1);artHull(g,tier,construct,detail)});return{c,ox,oy,res};
 }
+function spriteVisitorCart(detail,res=1){
+ let c=artCached('visitor/'+Number(detail)+'/'+res,84*res,74*res,g=>{
+  g.scale(res,res);g.translate(42,57);artShadow(g,0,1,26,8,detail);
+  for(let v of [[-14,1],[14,1],[-8,5],[19,5]]){let [x,y]=v;artEllipse(g,x,y,6,7,'#3d392b');artEllipse(g,x,y,4.5,5.5,'#b08a56');artEllipse(g,x,y,2,2,'#5a4b34');for(let i=0;i<4;i++){let a=i*Math.PI/2;line(g,[x,y],[x+4*Math.cos(a),y+5*Math.sin(a)],'#62482f',.9)}}
+  artBlock(g,0,-3,23,11,9,'wood',detail,94);artCrate(g,-8,-13,.8);artBarrel(g,7,-11,.8);
+  let p=[[-23,-14],[-19,-25],[6,-33],[23,-25],[23,-14],[0,-3]];poly(g,p,'#b8a679','#584f36',1.1);poly(g,[p[1],p[2],p[3],[0,-15]],'#d7c69a');poly(g,[p[3],p[4],p[5],[0,-15]],'#988866');if(detail)for(let i=0;i<5;i++){let q=pt(p[1],p[2],i/5),r=pt(p[0],[0,-15],i/5);line(g,q,r,'#89764e',.75)}
+  line(g,[-22,-4],[-32,1],'#755c41',2);line(g,[-19,-2],[-29,5],'#95734e',1.6);rect(g,19,-32,1.5,23,'#86623b');poly(g,[[20,-31],[32,-28],[20,-22]],'#b96f51','#503e31',.7);
+ });return{c,ox:42,oy:57,res}
+}
