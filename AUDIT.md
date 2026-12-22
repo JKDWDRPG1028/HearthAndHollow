@@ -1,3 +1,23 @@
+# V3.4 validation — The Company Chronicles
+
+## Comparison-driven design
+The comparison focused on classic party RPG conventions: real-time combat with pause and queued actions, personal character builds, companion skills, authored quests with dialogue checks, and angled tactical presentation. All rules, systems, UI, characters, maps and assets here are original to Hearth & Hollow. The game retains its settlement economy, long voyages, four faction territories, and recovery system.
+
+## Automated and visual checks
+- Syntax checks for every JavaScript file, script-load order, service-worker asset list, archive integrity.
+- Native Canvas renderer: all 13 original art atlases (193 crop entries) loaded.
+- 624 building-render cases (52 types × 4 seasons × 3 representative upgrade levels), 232 villager-role sprite cases (29 roles × 2 directions × 4 animation frames), 72 monster cases (36 types × 2 directions), and 29 profile portraits. No empty outputs; portrait backgrounds intentionally reach their panel edges.
+- Inspected actual renderer contact sheets: all building types, role sprite designs/portraits, 36 enemy designs; discovered cross-cell faction dragon/giant art contamination. Individually fitted crop boxes and runtime connected-component filtering corrected visible fragments. Re-rendered all 72 enemy cases after correction.
+- 35 additional art cases: 6 ships, 8 faction settlements, 12 seasonal natural examples, and 9 equipment families. Corrected occasional detached gear specks.
+- Rendered real starting village and tactical forest at 780×620; rendered all 9 tactical terrain themes at 320×300. Inspected both angled and flat tactical map and checked projected click inverse.
+- Behavioral checks: valid fresh state, permanent attribute-point limits, arrival gate, queued movement, beat state, rally destinations, JSON round trip, rejected invalid orders, original V3.3-compatible fields, technique damage/focus/AP, lock opening/no repeat loot, victory and one-time chronicle reward; tactical UI, character build and chronicle HTML render without exceptions.
+- Exact original save schema is preserved; RPG fields optional and validated. Rules retain the old engine's caps. Combat remains discrete rounds under the live presentation; no offline battles. Visual test fixtures were not included in the distribution.
+
+## Limits
+This is not a physical iPhone/Android browser test or a complete long-duration campaign playthrough. Native Canvas and JavaScript simulation verify real renderer output and the tested paths, but real-device touch/browser testing and longer economy balancing remain useful. Existing portrait families are shared, and art uses the existing illustrated atlases rather than a full new 3D art engine. The story layer adds original authored dialogue choices rather than a cinematic fully voiced campaign.
+
+---
+
 # V3.3 — The Wild Marches · integration audit
 
 - Native Canvas/Node VM test loaded all original art sheets, generated a valid realm with 14 groups, checked dry and faction-correct pack placement, verified actual movement, rendered a roaming wolf with tap hit target and the color-coded atlas.

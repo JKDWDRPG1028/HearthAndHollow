@@ -165,3 +165,14 @@ button.primary{background:#755733;color:#fff1d6;border-color:#aa8250}
 .wild-portrait{display:flex;justify-content:center;min-height:100px;padding:4px;background:radial-gradient(ellipse at center,#51402e,#211f1a);border:1px solid #81705266;border-radius:7px;margin:8px 0}
 .wild-portrait canvas{width:118px;height:118px;image-rendering:pixelated}
 .tacControlGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adventureTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Company timeline and RPG builds */
+.rpg-timeline{background:#192c26;border:1px solid #657854;border-radius:9px;padding:8px;margin-bottom:9px;display:grid;gap:6px}
+.rpg-timeline-head{display:flex;align-items:center;justify-content:space-between;color:#eed6a1;gap:5px;font-size:13px}
+.rpg-switch{display:flex;gap:4px}.rpg-switch button{flex:1;min-width:0;font-size:11px;padding:7px 4px}.rpg-switch button.active{border-color:#e3c181;background:#5a5135;color:#ffe1a5}
+.rpg-stance{margin:5px 0 9px}.rpg-stance>small{display:block;margin-bottom:3px}.rpg-muted{display:block;color:var(--muted,#acb6a3);line-height:1.4;margin:3px 0}
+.rpg-order-list{border:1px solid #566b52;border-radius:6px;padding:6px 9px;margin:4px 0 9px;background:#142820}.rpg-order-list small{display:block;color:#cbbfa0}
+.rpg-tac-portrait{width:34px!important;height:40px!important;object-fit:contain;flex:none;border-radius:4px;background:#17261f;image-rendering:auto}.unitCard .unitNumber{padding:3px}.unitCard .unitInfo{min-width:0}
+.rpg-attribute{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #52655055;padding:9px 0;gap:10px}.rpg-attribute small{display:block;color:#b6bea8;line-height:1.4}.rpg-attribute button{flex:none}
+.rpg-dialogue{background:#15251f;padding:10px;border:1px solid #5e6b4f;border-radius:8px}
+@media(max-width:480px){.rpg-tac-portrait{width:26px!important;height:33px!important}.unitNumber{display:none}.rpg-switch button{font-size:10px}.rpg-timeline{padding:6px}}

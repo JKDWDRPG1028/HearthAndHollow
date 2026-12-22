@@ -112,7 +112,7 @@ function initAdventureUI(){
  document.addEventListener('keydown',e=>{if(!tacticsVisible||!S.adventure||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeTactics();return}
   if(['1','2','3','4'].includes(e.key)){let u=activeUnits()[Number(e.key)-1];if(u?.hp){tacSelected=u.id;tacMode='move';renderTactics()}}
-  if(e.key.toLowerCase()==='e'){e.preventDefault();afterTac(activeEndRound())}
+  if(e.key.toLowerCase()==='e'&&rpgCommand().mode==='manual'){e.preventDefault();afterTac(activeEndRound())}
  },true)
 }
 

@@ -1,7 +1,23 @@
-# Hearth & Hollow — V3.3 · The Wild Marches
+# Hearth & Hollow — V3.4 · The Company Chronicles
 
 An original, offline-friendly, single-player medieval settlement and idle RPG. No server, account, paid API, or remote art assets are required.
 
+
+## V3.4 — The Company Chronicles
+
+**Install:** Export your current save from Ledger → Export JSON backup → Download JSON. From V3.3, extract the V3.4 update-only ZIP and upload all included files to the same GitHub Pages root, replacing matching files. For new installations or earlier releases, use the full package. Existing V3.3 saves are compatible; the service worker uses cache version 3.4.0. A new kingdom is not required.
+
+### Play a company adventure
+- Choose a 2–4 person tactical company as before. Travel to the site, then open the battle.
+- **Live with pause (default):** orders are issued while paused or in motion. Press Resume Company (or Space on desktop) to play. Every 1.25 seconds, each hero can execute one action; enemies respond after two hero beats. No combat is simulated while the game is closed, hidden or paused. Returning to the realm pauses battles. Charge warnings, fallen companions, blocked orders, floor transitions and the end of an encounter automatically stop the timeline.
+- Select a hero, tap an enemy or ground point, and queue up to three orders; abilities require focus. Choose Engage (advance on visible foes), Defend (attack/heal without moving), or Hold (orders only). Rally Party distributes a group movement order among distinct reachable nearby tiles. Clear Orders removes the selected hero's orders.
+- **Manual turns** retains the earlier two-action tactical combat and Auto Round. Changing to manual clears queued live orders. Angled map is the default; Flat map is always accessible.
+- Open People → a villager profile → Adventurer build to allocate two starting attribute points and another every three levels. Might/Finesse/Endurance/Insight/Presence affect combat or story checks as specified; existing adventures retain the stats assigned when they began.
+- At level 5 or two tactical victories a hero unlocks a second class technique costing 2 focus and 1 AP. Six original techniques, upgraded treasure-chest approaches, and six Chronicles (Quests → Chronicles) introduce role-based tactical and dialogue choices, with one-time alternate rewards.
+- Keep exporting JSON backups. No external asset requests or paid services are necessary.
+
+### Art and presentation
+New isometric tactical projection with real sprite depth, fog, effects, upright occupants, angled movement overlays, legible portrait party cards, thematic obstacles, illustrated shrines and stairs, and more detailed chests. Corrected faction sprite crop boxes, silhouette contamination, enemy foot anchors, and minor equipment atlas fragments. Original full-color illustrated pixel artwork is retained throughout; the flat mode and old procedural fallbacks remain available. Repeated job families still share their existing portrait art. This is an original browser RPG, not a 3D recreation of any existing game.
 
 ## V3.3 — The Wild Marches
 
