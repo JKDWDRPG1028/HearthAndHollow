@@ -150,3 +150,18 @@ button.primary{background:#755733;color:#fff1d6;border-color:#aa8250}
 
 .tacPortrait{width:32px;height:32px;flex-shrink:0}.gearSlot{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.gearSlot .grow{min-width:100px}.gearSlotActions{margin-left:auto}
 @media(max-width:450px){.tacPortrait{display:none}.elderGearIcon{width:36px;height:36px}.elderPortraitFrame{max-width:210px}}
+/* Four Frontiers */
+.faction-card{border-left:3px solid var(--faction);background:linear-gradient(145deg,#302c24,#211f1b)}
+.faction-label{color:var(--faction);font-weight:700;letter-spacing:.035em}
+.faction-mission{margin:7px 0;padding:9px;background:#181b17;border:1px solid #5a514044;border-radius:8px}
+.faction-mission .row{flex-wrap:wrap;gap:4px}.faction-mission button{margin-top:7px}
+.faction-atlas-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0}
+.faction-key{text-align:left;display:grid;grid-template-columns:10px 1fr;align-items:center;gap:2px 7px;padding:8px;min-width:0}.faction-key span{width:9px;height:9px;background:var(--faction);border-radius:2px}.faction-key small{grid-column:2;color:var(--faction)}
+.adventureTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.adventureTabs button{min-width:0}
+/* The Wild Marches */
+.journey-card,.wild-target{border-left:3px solid #86aeb2}
+.journey-phase{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px;background:#1d2a29;border:1px solid #62766e55;border-radius:7px;color:#c8d7bd}
+.journey-roster{display:grid;gap:4px;margin-top:6px}.journey-roster .row{padding:5px 0;border-bottom:1px solid #625c4844}
+.wild-portrait{display:flex;justify-content:center;min-height:100px;padding:4px;background:radial-gradient(ellipse at center,#51402e,#211f1a);border:1px solid #81705266;border-radius:7px;margin:8px 0}
+.wild-portrait canvas{width:118px;height:118px;image-rendering:pixelated}
+.tacControlGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adventureTabs{grid-template-columns:repeat(2,minmax(0,1fr))}

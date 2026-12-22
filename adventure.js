@@ -199,15 +199,15 @@ function activeEndRound(){
 }
 function grantActiveLoot(a,site){
  let rank=site.rank,first=!activeClear(site.id,a.mode),r=hash(a.id,a.seed,71)%100,rare=Math.min(5,Math.max(0,rank-2)+(r>78?1:0)+(a.mode?1:0));if(rank===1)rare=Math.min(1,rare);if(!first&&r<65)return'';
- let idx=hash(a.id,rank,58)%ITEM_TYPES.length,t=ITEM_TYPES[idx],item={id:S.nextLoot++,slot:t[0],name:ITEM_RARITIES[rare]+' '+t[1],rarity:rare,combat:0,gather:0};item[t[2]]=Number(Math.min(.85,.04*(rare+1)+rank*.018+(a.mode?.025:0)).toFixed(3));if(storeTreasure(item)){return item.name}reward({coin:treasureValue(item)});return item.name+' (sold)';
+ let idx=hash(a.id,rank,58),t=site.faction?factionLootType(site.faction,idx):ITEM_TYPES[idx%ITEM_TYPES.length],item={id:S.nextLoot++,slot:t[0],name:site.faction?factionLootName(site.faction,rare,t):ITEM_RARITIES[rare]+' '+t[1],rarity:rare,combat:0,gather:0};item[t[2]]=Number(Math.min(.85,.04*(rare+1)+rank*.018+(a.mode?.025:0)).toFixed(3));if(storeTreasure(item)){return item.name}reward({coin:treasureValue(item)});return item.name+' (sold)';
 }
 function finishAdventure(outcome){
  let a=S.adventure;if(!a)return;let site=activeSite(),victory=outcome==='victory',first=victory&&!activeClear(site.id,a.mode),gains={},item='';
  if(victory){
   let mult=(first?1:.48)*(a.mode?1.35:1);for(let [k,v] of Object.entries(site.reward))gains[k]=Math.round(v*mult);for(let [k,v] of Object.entries(a.bag))gains[k]=(gains[k]||0)+Math.ceil(v*(first?1:.55));reward(gains);item=grantActiveLoot(a,site);S.activeClears[site.id+':'+a.mode]=(S.activeClears[site.id+':'+a.mode]||0)+1;S.stats.wins++;
  }else if(outcome==='defeat')S.stats.failed++;
- let xp=victory?Math.round((22+site.rank*12+a.kills*4+a.rooms*7)*(first?1:.65)*(a.mode?1.25:1)):0;
- for(let u of a.room.units){let p=peopleById.get(u.id);if(!p)continue;let c=career(p);c.runs++;if(victory){c.wins++;c.kills+=u.kills;gainXP(p,xp);p.wins++;if(first||c.wins%3===0)c.points=Math.min(100,c.points+1)}
+ let xp=victory?Math.round((22+site.rank*12+a.kills*4+a.rooms*7)*(first?1:.65)*(a.mode?1.25:1)*(site.hunt?.6:1)):0;
+ for(let u of a.room.units){let p=peopleById.get(u.id);if(!p)continue;let c=career(p);c.runs++;if(victory){c.wins++;c.kills+=u.kills;gainXP(p,xp);p.wins++;if(first||c.wins%(site.hunt?8:3)===0)c.points=Math.min(100,c.points+1)}
   p.hp=outcome==='defeat'?Math.max(20,Math.min(p.hp,35)):clamp(Math.floor(u.hp/u.maxHp*100),20,p.hp);p.quest=null;
   if(p.order){let old=p.order;p.order=null;issueOrder(p,old.kind,old.x,old.y)}
   c.history.unshift({site:site.id,outcome,day:Math.floor(S.elapsed/720)+1,kills:u.kills});c.history=c.history.slice(0,12);
@@ -219,7 +219,7 @@ function adventureDefaults(s){s.adventure=s.adventure||null;s.nextAdventure=s.ne
 function hasActiveVillager(s,p){return p.quest===ACTIVE_QUEST_ID&&Array.isArray(s.adventure?.room?.units)&&s.adventure.room.units.some(u=>u.id===p.id)}
 function validateAdventure(s){
  if(s.nextAdventure===undefined)return !s.adventure&&!s.people.some(p=>p.quest===ACTIVE_QUEST_ID);
- if(!Number.isInteger(s.nextAdventure)||s.nextAdventure<1||!s.activeClears||typeof s.activeClears!=='object'||Array.isArray(s.activeClears)||!Object.entries(s.activeClears).every(([k,v])=>ADVENTURE_SITES.some(site=>k===site.id+':0'||k===site.id+':1')&&Number.isInteger(v)&&v>=0)||!Array.isArray(s.activeHistory)||s.activeHistory.length>40)return false;
+ if(!Number.isInteger(s.nextAdventure)||s.nextAdventure<1||!s.activeClears||typeof s.activeClears!=='object'||Array.isArray(s.activeClears)||!Object.entries(s.activeClears).every(([k,v])=>/:[01]$/.test(k)&&!!siteById(k.slice(0,-2))&&Number.isInteger(v)&&v>=0)||!Array.isArray(s.activeHistory)||s.activeHistory.length>40)return false;
  let finite=(v,min=0,max=1e9)=>Number.isFinite(v)&&v>=min&&v<=max,int=(v,min=0,max=1e9)=>Number.isInteger(v)&&finite(v,min,max);
  for(let p of s.people){let c=p.career;if(c===undefined)continue;if(!c||!['wins','runs','kills'].every(k=>int(c[k]))||!int(c.points,0,100)||!c.talents||typeof c.talents!=='object'||Array.isArray(c.talents)||!Object.entries(c.talents).every(([k,v])=>TALENTS[k]&&int(v,1,3))||!Array.isArray(c.history)||c.history.length>12||!c.history.every(h=>siteById(h.site)&&['victory','retreat','defeat'].includes(h.outcome)&&int(h.day,1)&&int(h.kills)))return false}
  if(!s.activeHistory.every(h=>h&&siteById(h.site)&&[0,1].includes(h.mode)&&['victory','retreat','defeat'].includes(h.outcome)&&typeof h.first==='boolean'&&Array.isArray(h.people)&&h.people.length<=4&&h.people.every(Number.isInteger)&&int(h.kills)&&int(h.turns)&&int(h.xp)&&finite(h.ended)&&h.gains&&Object.entries(h.gains).every(([k,v])=>Object.hasOwn(RES,k)&&finite(v))&&typeof h.item==='string'))return false;

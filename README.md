@@ -1,9 +1,54 @@
-# Hearth & Hollow — V3.1 · Elder Realms
+# Hearth & Hollow — V3.3 · The Wild Marches
 
 An original, offline-friendly, single-player medieval settlement and idle RPG. No server, account, paid API, or remote art assets are required.
 
 
-## V3.1 — Elder Realms art overhaul
+## V3.3 — The Wild Marches
+
+**Install:** From V3.2, export a backup in **Ledger → Export JSON backup → Download JSON**, then extract and upload all files from the V3.3 update-only ZIP to your existing GitHub Pages root, replacing matching files. For a new install or an earlier version, use the full package. The service worker cache updates to 3.3.0. A restart is not required; old V3.2 saves and ongoing adventures are supported.
+
+### Construction
+- Each time you choose a building, repeat placement is automatically ON. Tap multiple valid tiles without returning to the construction catalog. Tap Repeat to temporarily disable it or Cancel to leave build mode.
+- Buildings cannot be placed across an active company's recorded land journey; roads and bridges remain allowed. This prevents a moving party from passing through a newly built wall.
+
+### A living adventuring world
+- Fourteen roaming groups appear in a fresh realm: wolves, brigands, restless dead, pirates, Viking warriors, Jotuns and dragons. Each has its own faction territory/hall gate, encounter roster, rank and treasure table. Their positions are saved, move over nearby dry tiles, and are replenished periodically after victory. They do not attack your village without orders.
+- Tap an orange enemy marker, or open **Quests → Roaming enemies**. Select 2–4 named, healthy villagers (or Suggest balanced party), pay provisions, and dispatch them. Follow their actual marching path. They intercept the selected pack at its tracked location; the pack holds position once a tracking party is assigned.
+- On arrival, open the encounter. Hunts end when all enemies are defeated, unlike the longer objective-based dungeon campaigns. Via **Auto round**, heroes choose attacks, movements and class abilities for one tactical round; you can still manually command each hero or retreat. Inspect visible foes' HP, damage and range. Hunts award XP, resources and a chance at equipment; repeat rewards and treasure odds are lower than full campaign rewards.
+- Campaign and hunt companies journey back after victory, defeat or withdrawal. Normal land raids retain their existing multi-hour duration and party caps of 10/20/30. Expedition parties can use temporary inland river crossings/rafts to reach distant sites, never the open ocean; ordinary worker paths and construction still use bridges. Existing naval voyages use their original ship paths.
+
+### Character recovery
+- Build a **Hearth Infirmary** at Hall 1 (65 wood, 35 stone, 5 herbs). At level 1 it has three patient beds and restores 3.35 health percentage points per real elapsed minute. Upgrade it for more beds and faster treatment.
+- Fallen heroes are incapacitated, not permanently lost. They return home with the company and are automatically admitted at 1% health. Severely wounded villagers (below 30% HP) are also admitted after a mission. The Hall has slower emergency beds (0.8 percentage points per minute) when there is no reachable/in-capacity infirmary.
+- Select a wounded, available villager and choose Admit for treatment to send them voluntarily. Patients cannot work, train, scout, or join another expedition until fully recovered, and return to their prior assignments if still valid. Healing progresses offline under the existing 24-hour cap. Facilities with patients cannot be demolished. The clinic has a green medical sign on its local illustrated apothecary-style artwork.
+
+### Party tracking
+Open **Quests → Parties & journeys** to see mission status, live map coordinates, remaining time, individual names and class roles. Locate centers the map and draws the recorded route; Follow live keeps the selected company centered until you touch the map or stop following. Location buttons in villager profiles remain usable even while away. Tactical company profiles report their floor/cell and current combat HP; the overworld marker represents the party's shared entrance position while inside the instance. Scout recalls also march back to the Hall rather than teleporting. The atlas marks mobile enemy groups in orange and active parties in bright cyan.
+
+The original Frostglass entrance could be in a lake; it now anchors to a reachable nearby dry bank when necessary. Old land raids lacking saved paths get a reconstructed route where possible (otherwise their previously recorded destination is shown). Parties muster at the Hall; inland field crossings are abstracted. The map remains the existing original isometric settlement view with separate turn-based encounters, not a seamless real-time 3D RPG.
+
+## V3.2 — Four Frontiers (historical release notes)
+
+**Installation:** Export an existing JSON backup in Ledger first. If you are running V3.1, extract the V3.2 update-only archive and upload **every** extracted file to the same GitHub Pages repository root, replacing matching files. If you are new or upgrading an earlier version, use the full ZIP. Keep the two new faction WebP assets, both new faction scripts, and the new atlas manifest and service worker together at the root. Reload after publishing. No restart is required; V3.1 saves are supported.
+
+Open **Quests → Factions** to browse independent enemy campaigns; the **World atlas** shows the color-coded regions with clickable map travel and territory shortcuts. Each new site has a themed entrance and marker; select a mission to locate it and form a party. Four distinct regions occupy the outskirts without moving or deleting your buildings or changing map size.
+
+| Region | Enemy faction | Tactical chapters unlock at Hall | Timed raid Hall / duration |
+| --- | --- | --- | --- |
+| Corsair Coast (south) | Pirates | 3 / 8 / 16 | 4 / 3h; 12 / 5h |
+| Ravenmark (west) | Vikings | 6 / 14 / 26 | 8 / 4h; 20 / 7h |
+| Jotunheim (north) | Jotuns | 18 / 32 / 50 | 20 / 7h; 38 / 9h |
+| Wyrmreach (east) | Dragons | 30 / 55 / 80 | 34 / 9h; 65 / 12h |
+
+- 12 playable faction adventures with 2–4 villagers, three sequential chapters per faction. Clear the previous chapter of that faction and meet the Hall requirement; previous original adventures are not required. Veteran mode unlocks after a normal clear.
+- Eight new land raids with existing 10/20/30 party capacities and higher difficulty modes, plus the original naval expeditions. These new pirate missions are coastal **land** raids rather than ship-to-ship combat. Timed raids continue offline.
+- 16 original enemy sprites (deckhands, crossbowmen, shield warriors, berserkers, frost giants, shamans, drakes, dragonkin, wyverns and bosses) and eight original stronghold sprites. The twelve tactical missions use faction-exclusive enemy rosters, ranged/movement patterns, support healing where applicable, and telegraphed boss strikes. Jotunheim has permanent visual snow; the other regions receive subtle terrain tints. Pirate locations prefer dry land close to large water bodies on the water map. Old terrain, resources, roads and buildings are not modified.
+- Faction-prefixed gear uses existing item classes, rarity levels, equipment stats, manual equipment and Quartermaster. Earn resources and treasure according to the campaign/raid; repeat tactical clear rewards are reduced. Progress is recorded both in the faction board and existing histories.
+- The 12 previous tactical adventures and 18 previous timed expeditions remain intact, including any legacy locations within a colored region. Enemy factions are dedicated encounters at the new sites, not simulated wandering armies, unsolicited invasions, diplomacy, territory capture, or a new naval battle engine.
+
+The art pack now contains 13 local compressed WebP sheets (193 original cells). The new code uses the existing rendering cache. A V3.1 backup was successfully loaded and resumed in the native Canvas integration test. Physical iPhone/Safari testing and full-length balancing of the new high-level campaigns are still pending.
+
+## V3.1 — Elder Realms art overhaul (historical release notes)
 
 **Installation:** Before updating, export your existing realm in **Ledger → Export JSON backup → Download JSON**. If you already have V3.0, upload the contents of the V3.1 update-only ZIP to the same repository root, replacing matching files. For a fresh install or an older game, use the full ZIP. Keep all eleven `elder-*.webp` files, both `elder-art.js` and `elder-atlas.js`, and the updated `sw.js` together with `index.html`. The pack is flat, so no artwork subfolders are needed. After GitHub Pages finishes publishing, reload the game. The service worker changes cache version to 3.1.0 so the old visuals are not retained indefinitely. Opening the local HTML file also works with the existing local-file limitations of browser storage.
 

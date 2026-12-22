@@ -22,7 +22,8 @@ function elderBuildingChoice(b,t){
  if(b.type==='fort'&&t>=2)return ['buildings2',15];
  return elderStructure[b.type];
 }
-const elderWindowTypes=new Set(['hall','cottage','lumber','sawmill','smith','inn','watch','temple','castle','fort','cathedral','university','palace','mage','sanctum','harbor','shipyard','navalBase','barracks','kiln','grainmill','bakery','armorer','apothecary','manor','library','weaver','outpost','storehouse','treasury','hunt','bastion','lantern']);
+elderStructure.infirmary=['buildings2',12];
+const elderWindowTypes=new Set(['infirmary','hall','cottage','lumber','sawmill','smith','inn','watch','temple','castle','fort','cathedral','university','palace','mage','sanctum','harbor','shipyard','navalBase','barracks','kiln','grainmill','bakery','armorer','apothecary','manor','library','weaver','outpost','storehouse','treasury','hunt','bastion','lantern']);
 function elderSnow(g,x,y,w,h,seed){let rng=artRand(seed);g.save();g.globalCompositeOperation='source-atop';for(let i=0;i<Math.ceil(w*h/46);i++){let xx=x+rng()*w,yy=y+rng()*h*.64;if(rng()<.48)rect(g,xx,yy,1+rng()*3,1,'#d4dfe3a5')}g.restore()}
 function elderPixelTexture(c,seed){let g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height),p=d.data;let rng=artRand(seed);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){let k=(y*c.width+x)*4;if(p[k+3]<24)continue;let n=(rng()-.5)*14+Math.sin(x*.42+y*.79)*2;let lum=(p[k]+p[k+1]+p[k+2])/3;for(let i=0;i<3;i++)p[k+i]=Math.max(0,Math.min(255,(p[k+i]-lum)*.80+lum*.91+n+(i===0?4:i===2?-2:0)))}g.putImageData(d,0,0)}
 function elderFallback(s,tag){
@@ -55,6 +56,8 @@ spriteBuilding=function(b,season='Summer',detail=true,res=1){
   }
   elderDraw(g,reg,-w/2,bottom-h,w,h);
   if(season==='Winter')elderSnow(g,-w/2,bottom-h,w,h,hash(n,t,variant));
+  if(b.type==='infirmary'){let bx=w*.29,by=bottom-h*.40;rect(g,bx-1,by-6,2,17,'#574637');rect(g,bx-7,by-6,14,12,'#303e2d');rect(g,bx-6,by-5,12,10,'#c8c8a1');rect(g,bx-1,by-4,2,8,'#52735c');rect(g,bx-4,by-1,8,2,'#52735c');}
+
   if(t>=1&&!isField&&!isDock&&elderWindowTypes.has(b.type)){
    let bx=w*.30,by=bottom-h*.36;let colors=['#805445','#994f3e','#5b7784','#a77e3c','#84609b','#a37b44','#bb9e66'];
    if(t>=2||b.type==='hall'){rect(g,bx-1,by-2,7+Math.min(t,3),1.5,'#b6a078');artBanner(g,bx,by,colors[Math.min(colors.length-1,t)],Math.min(1.15,.6+n*.12))}

@@ -1,7 +1,7 @@
 'use strict';
 let scoutMode=0,scoutTarget=null,scoutParty=new Set(),scoutRepeat=0,scoutPick=false,scoutSearch='',scoutPage=0,scoutFocusId=null,scoutHits=[];
 function resetFrontierUI(){scoutMode=0;scoutTarget=null;scoutParty.clear();scoutRepeat=0;scoutPick=false;scoutSearch='';scoutPage=0;scoutFocusId=null}
-function goScouting(id=null){questView='scout';if(id!=null){scoutFocusId=id;let q=S.scouting.missions.find(q=>q.id===id);if(q)focus(q.x,q.y,1.25)}showTab('adventure')}
+function goScouting(id=null){questView='scout';if(id!=null){scoutFocusId=id;let q=S.scouting.missions.find(q=>q.id===id);if(q){let p=scoutPosition(q);trackedJourney='scout:'+q.id;focus(p.x,p.y,1.25)}}showTab('adventure')}
 function armoryControls(){
  let last=S.armory.history[0];
  return '<div class="card armoryCard"><div class="row between"><div><h3>Quartermaster</h3><small>'+S.loot.length+' unequipped · '+(S.armory.auto?'Automatic distribution':'Manual distribution')+'</small></div>'+btn(S.armory.auto?'Auto: on':'Auto: off','armoryToggle','',S.armory.auto?'small active':'small')+'</div><p class="desc">Match gear to professions. Never downgrade or replace protected slots.</p>'+btn('Review gear assignments','armoryPreview','','wide',!S.loot.length)+(last?'<details id="armoryLast"><summary>Last distribution · '+last.count+' pieces</summary>'+last.details.map(m=>'<div class="log"><b>'+esc(peopleById.get(m.person)?.name||'Villager')+'</b><br><small>'+esc(m.previous||'Empty slot')+' → '+esc(m.item)+'</small></div>').join('')+'</details>':'')+'</div>'
@@ -61,7 +61,7 @@ function handleFrontierAction(a,id){
  case'scoutPage':scoutPage=n;refresh(true);return true;
  case'scoutDepart':if(scoutTarget&&result(launchScout(scoutMode,scoutTarget.x,scoutTarget.y,[...scoutParty],scoutRepeat),'Scouting party departed')){scoutParty.clear();scoutTarget=null;scoutRepeat=0;scoutFocusId=S.scouting.missions.at(-1)?.id;panel.scrollTop=0;refresh(true)}return true;
  case'scoutStop':result(stopScoutRepeat(n),'Party will return after this trip');return true;
- case'scoutRecall':if(confirm('Recall this party now? All supplies and possible discoveries from this trip will be lost.'))result(recallScout(n),'Party recalled to camp');return true;
+ case'scoutRecall':if(confirm('Recall this party? They will march home; supplies and possible discoveries will be lost.'))result(recallScout(n),'Party returning to camp');return true;
  default:return false;
  }
 }
